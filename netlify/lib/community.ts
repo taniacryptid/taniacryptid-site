@@ -205,3 +205,37 @@ export function renderCommunity(c: Community) {
 </body>
 </html>`;
 }
+
+// Temporary placeholder while the Community page is being rebuilt.
+// The full page (renderCommunity) and its saved content are kept for later.
+export function renderCommunityWip() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community · taniacryptid</title>
+<meta name="description" content="The Community page is a work in progress.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04161a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/community.css">
+</head>
+<body class="wip-page">
+
+<header class="masthead">
+  <a class="brand" href="/">taniacryptid</a>
+  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community" aria-current="page">community</a><a href="/livestreams">livestreams</a><a href="/contact">contact</a></nav>
+</header>
+
+<main class="wip">
+  <h1>Page IN PROGRESS</h1>
+  <p>Check back soon!</p>
+</main>
+
+<footer>© ${new Date().getFullYear()} taniacryptid · <a href="/login">Admin log in</a></footer>
+</body>
+</html>`;
+}
