@@ -249,3 +249,9 @@ footer a { color: inherit; }
   .beam, .kaiju, .kaiju .eye { animation: none; }
   .stub, .go { transition: none; }
 }
+
+/* ---------- temporary work-in-progress placeholder ---------- */
+.wip-page { min-height: 100vh; display: flex; flex-direction: column; }
+.wip { flex: 1; display: grid; place-content: center; text-align: center; padding: 4rem var(--pad); }
+.wip h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; }
+.wip p { margin: 1rem auto 0; font-family: var(--f-signal); font-size: 24px; color: var(--muted); }
