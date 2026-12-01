@@ -67,7 +67,14 @@ export default async (req: Request, context: Context) => {
     }
     const limit = Math.min(Number(url.searchParams.get("limit")) || 0, 50) || undefined;
     const category = url.searchParams.get("category") || undefined;
-    return Response.json((await listPublished({ limit, category })).map(summary));
+    // Public list (used by the homepage): cached at the CDN until a post changes, like the blog pages
+    return Response.json((await listPublished({ limit, category })).map(summary), {
+      headers: {
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Netlify-CDN-Cache-Control": "public, durable, max-age=86400, stale-while-revalidate=60",
+        "Netlify-Cache-Tag": "posts",
+      },
+    });
   }
 
   // Everything below is for the admin editor

@@ -1,5 +1,6 @@
 import { purgeCache, type Config, type Context } from "@netlify/functions";
 import { cleanAbout, defaultAbout } from "../lib/about.js";
+import { cleanApps, defaultApps } from "../lib/apps.js";
 import { requireAdmin } from "../lib/auth.js";
 import { cleanCommunity, defaultCommunity } from "../lib/community.js";
 import { cleanLivestreams, defaultLivestreams } from "../lib/livestreams.js";
@@ -10,6 +11,7 @@ const editable: Record<string, { defaults: object; clean: (input: any) => object
   about: { defaults: defaultAbout, clean: cleanAbout },
   community: { defaults: defaultCommunity, clean: cleanCommunity },
   livestreams: { defaults: defaultLivestreams, clean: cleanLivestreams },
+  apps: { defaults: defaultApps, clean: cleanApps },
 };
 
 // Admin editor for the site's pages: GET /api/pages/:slug loads the current content, PUT saves it.

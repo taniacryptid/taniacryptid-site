@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import { coverUrl, esc } from "./html.js";
+import { coverUrl, esc, page } from "./html.js";
 import { list, loadPage, storePage, str } from "./pages.js";
 
 // Everything on the About page that can be changed from the admin editor.
@@ -75,103 +75,49 @@ export const saveAbout = (about: About) => storePage("about", about);
 const md = (s: string) => marked.parse(s, { async: false }) as string;
 const mdInline = (s: string) => marked.parseInline(s, { async: false }) as string;
 const DEFAULT_PHOTO = "/img/about.jpg";
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 export function renderAbout(a: About) {
   // Without an uploaded photo, fall back to the "about" shot that plays on the homepage TV
   const photo = a.photo ? coverUrl(a.photo, "card") : DEFAULT_PHOTO;
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About · taniacryptid</title>
-<meta name="description" content="${esc(a.tagline || "About taniacryptid — community builder and shrimpkeeper.")}">
-<meta name="theme-color" content="#1a0506">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=%E3%82%BF%E3%83%8B%E3%82%A2&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="${esc(photo)}">
-<link rel="stylesheet" href="/css/about.css">
-</head>
-<body>
+  const body = `<section class="intro">
+  <p class="overline"><span class="ch">CH 02</span>About</p>
+  <h1>${esc(a.heading)}</h1>
+  ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
+</section>
 
-<header class="masthead">
-  <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about" aria-current="page">about</a><a href="/community">community</a><a href="/livestreams">livestreams</a><a href="/contact">contact</a></nav>
-</header>
+<img class="portrait" src="${esc(photo)}" width="360" height="270" alt="Photo of taniacryptid">
 
-<header class="vision">
-  <div class="tune" aria-hidden="true"></div>
-  <div class="scanbar"></div>
-  <div class="hud" aria-label="Visitor scan">
-    <div id="hudlines"></div>
-  </div>
-  <div class="title-wrap">
-    <p class="overline"><span class="ch">CH 02</span> Unit profile<span class="kana" aria-hidden="true">タニア</span></p>
-    <h1>About</h1>
-    ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
-  </div>
-</header>
+<div class="prose">${md(a.bio)}</div>
 
-<main>
-  <section aria-labelledby="who-h">
-    <div class="dossier">
-      <figure class="target" id="target" data-subject="TANIACRYPTID">
-        <img src="${esc(photo)}" width="320" height="240" alt="Photo of taniacryptid presenting on stage, seen through red machine vision">
-        <span class="corner tl"></span><span class="corner br"></span>
-        <span class="reticle" id="ret" style="left:47%;top:34%"></span>
-        <figcaption id="ro">SUBJECT: TANIACRYPTID<br>TRACKING&nbsp;&nbsp;X 047 Y 034</figcaption>
-      </figure>
+${a.specs.length ? `<dl class="facts">
+  ${a.specs.map((s) => `<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd>`).join("\n  ")}
+</dl>` : ""}
 
-      <div class="profile">
-        <h2 id="who-h">${esc(a.heading)}</h2>
-        <p class="label">File 001 · taniacryptid</p>
-        ${md(a.bio)}
-        ${a.specs.length ? `<dl class="specs">
-          ${a.specs.map((s) => `<dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd>`).join("\n          ")}
-        </dl>` : ""}
-      </div>
-    </div>
-  </section>
+${a.directives.length ? `<section class="section" aria-labelledby="dir-h">
+  <h2 id="dir-h">What I do</h2>
+  <ol class="plain">
+    ${a.directives.map((d) => `<li>${d.title ? `<h3>${esc(d.title)}</h3>` : ""}${d.body ? `<p>${mdInline(d.body)}</p>` : ""}</li>`).join("\n    ")}
+  </ol>
+</section>` : ""}
 
-  ${a.directives.length ? `<section class="directives" aria-labelledby="dir-h">
-    <h2 id="dir-h">Mission directives</h2>
-    <p class="label">Core programming · Do not override</p>
-    <ol class="dirs">
-      ${a.directives.map((d) => `<li>
-        ${d.title ? `<h3>${esc(d.title)}</h3>` : ""}
-        ${d.body ? `<p>${mdInline(d.body)}</p>` : ""}
-      </li>`).join("\n      ")}
-    </ol>
-  </section>` : ""}
+${a.log.length ? `<section class="section" aria-labelledby="log-h">
+  <h2 id="log-h">Notes</h2>
+  <ol class="plain">
+    ${a.log.map((e) => `<li>${mdInline(e)}</li>`).join("\n    ")}
+  </ol>
+</section>` : ""}
 
-  ${a.log.length ? `<section aria-labelledby="log-h">
-    <h2 id="log-h">Field log</h2>
-    <p class="label">Recovered from the unit's memory</p>
-    <div class="log-wrap">
-      <article class="note">
-        <span class="stamp">Classified</span>
-        ${a.log.map((e, i) => `<p><span class="entry">Entry ${pad2(i + 1)}.</span> ${mdInline(e)}</p>`).join("\n        ")}
-      </article>
-    </div>
-  </section>` : ""}
+<section class="section" aria-labelledby="bye-h">
+  <h2 id="bye-h">${esc(a.signoffTitle)}</h2>
+  ${a.signoff ? `<p>${mdInline(a.signoff)}</p>` : ""}
+  <p><a class="btn" href="/contact">Say hello</a></p>
+</section>`;
 
-  <section class="signoff" aria-labelledby="bye-h">
-    <h2 id="bye-h" class="bigline">${esc(a.signoffTitle)}</h2>
-    ${a.signoff ? `<p>${mdInline(a.signoff)}</p>` : ""}
-    <div class="cta">
-      <a class="btn primary" href="/contact">Say hello</a>
-      <a class="btn" href="/">Back to the channels</a>
-    </div>
-  </section>
-</main>
-
-<footer>© ${new Date().getFullYear()} taniacryptid · <a href="/login">Admin log in</a></footer>
-<script src="/js/about.js"></script>
-</body>
-</html>`;
+  return page({
+    title: "About · taniacryptid",
+    description: a.tagline || "About taniacryptid — community builder and shrimpkeeper.",
+    body,
+    current: "/about",
+  });
 }

@@ -29,15 +29,16 @@ async function blogIndex(category?: string) {
         .join("")}</nav>`
     : "";
   const body = `<section class="intro">
-  <p class="overline">CH 01 / ${category ? `filed under ${esc(category)}` : "posts and notes"}</p>
+  <p class="overline"><span class="ch">CH 01</span>${category ? "Filed under" : "Posts and notes"}</p>
   <h1>${category ? esc(category) : "Blog"}</h1>
   ${chips}
 </section>
-${list.length ? `<div class="cards">${list.map(card).join("")}</div>` : emptyState(category ? "Nothing filed here yet." : "No posts yet. The first one airs soon.")}`;
+${list.length ? `<ol class="posts">${list.map(card).join("")}</ol>` : emptyState(category ? "Nothing filed here yet." : "No posts yet.")}`;
   return page({
     title: category ? `${category} · taniacryptid blog` : "Blog · taniacryptid",
     description: "Posts and notes from taniacryptid.",
     body,
+    current: "/blog",
   });
 }
 
@@ -57,7 +58,7 @@ export default async (req: Request, context: Context) => {
   const isDraft = post?.status !== "published";
   const admin = isDraft ? await getAdmin() : null;
   if (!post || (isDraft && !admin)) {
-    return html(page({ title: "Not found · taniacryptid", body: emptyState("That post isn’t on the air.") }), 404, false);
+    return html(page({ title: "Not found · taniacryptid", body: emptyState("That post doesn’t exist."), current: "/blog" }), 404, false);
   }
 
   const body = `<article class="post">
@@ -70,7 +71,7 @@ export default async (req: Request, context: Context) => {
   <div class="prose">${renderBody(post.body)}</div>
 </article>`;
 
-  return html(page({ title: `${post.title} · taniacryptid`, description: post.excerpt, body, admin: !!admin }), 200, !isDraft);
+  return html(page({ title: `${post.title} · taniacryptid`, description: post.excerpt, body, admin: !!admin, current: "/blog" }), 200, !isDraft);
 };
 
 export const config: Config = {

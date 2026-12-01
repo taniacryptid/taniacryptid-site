@@ -13,30 +13,52 @@ export const coverUrl = (cover: string, size: "card" | "cover") =>
 
 const catLink = (c: string) => `<a class="cat" href="/category/${encodeURIComponent(c)}">${esc(c)}</a>`;
 
+// One row in a post list: date and categories, title, then the excerpt
 export function card(p: Post) {
   const href = `/posts/${encodeURIComponent(p.slug)}`;
-  return `<article class="card">
-  ${p.coverImage ? `<a class="card-cover" href="${href}" tabindex="-1" aria-hidden="true"><img src="${coverUrl(p.coverImage, "card")}" alt="" loading="lazy"></a>` : ""}
-  <div class="card-body">
-    ${p.categories.length ? `<p class="cats">${p.categories.map(catLink).join("")}</p>` : ""}
-    <h3><a href="${href}">${esc(p.title)}</a></h3>
-    <p class="date">${p.status === "published" ? fmtDate(p.publishedAt) : "Draft"}</p>
-    ${p.excerpt ? `<p class="excerpt">${esc(p.excerpt)}</p>` : ""}
-    <a class="more" href="${href}">Read the post →</a>
-  </div>
-</article>`;
+  return `<li>
+  <p class="meta"><span class="date">${p.status === "published" ? fmtDate(p.publishedAt) : "Draft"}</span>${p.categories.length ? `<span class="cats">${p.categories.map(catLink).join("")}</span>` : ""}</p>
+  <h3><a href="${href}">${esc(p.title)}</a></h3>
+  ${p.excerpt ? `<p class="excerpt">${esc(p.excerpt)}</p>` : ""}
+</li>`;
 }
 
-export const emptyState = (msg: string) => `<div class="empty">
-  <div class="bars" aria-hidden="true"><i style="background:#c8c8c8"></i><i style="background:#d6cf2a"></i><i style="background:#2ec4d6"></i><i style="background:#3cc24a"></i><i style="background:#c83cc8"></i><i style="background:#d6332a"></i><i style="background:#2a3cd6"></i></div>
-  <div><p class="osdline">CH 01 / signal pending</p><p>${esc(msg)}</p></div>
-</div>`;
+export const emptyState = (msg: string) => `<div class="empty"><p>${esc(msg)}</p></div>`;
+
+// Main navigation for every page except the homepage. Contact lives in the footer.
+const NAV = [
+  ["/blog", "blog"],
+  ["/about", "about"],
+  ["/community", "community"],
+  ["/livestreams", "livestreams"],
+  ["/apps", "apps"],
+] as const;
+
+// Each page keeps its channel color from the homepage TV guide
+const CHANNEL_COLOR: Record<string, string> = {
+  "/blog": "var(--red)",
+  "/about": "var(--mustard)",
+  "/community": "var(--teal)",
+  "/livestreams": "var(--pink)",
+  "/contact": "var(--sky)",
+  "/apps": "var(--green)",
+};
+
+export const BARS = `<div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+
+const SPECULATION = `<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>`;
 
 export function renderBody(md: string) {
   return marked.parse(md, { async: false }) as string;
 }
 
-export function page({ title, description, body, admin }: { title: string; description?: string; body: string; admin?: boolean }) {
+export function page({ title, description, body, admin, current, head = "", foot = "", noindex }: {
+  title: string; description?: string; body: string; admin?: boolean;
+  current?: string;   // path of the nav item to mark as the current page
+  head?: string;      // extra tags for <head>
+  foot?: string;      // extra markup before </body>, e.g. a small script
+  noindex?: boolean;
+}) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,21 +66,24 @@ export function page({ title, description, body, admin }: { title: string; descr
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ""}
-<meta name="theme-color" content="#0d1236">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
+${noindex ? `<meta name="robots" content="noindex">` : ""}
+<meta name="theme-color" content="#0a0d2c">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
+${SPECULATION}
+${head}
 </head>
-<body>
+<body style="--c: ${CHANNEL_COLOR[current ?? ""] ?? "var(--red)"}">
+${BARS}
 <header class="masthead">
   <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community">community</a><a href="/livestreams">livestreams</a><a href="/contact">contact</a></nav>
+  <nav aria-label="Main">${NAV.map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
 </header>
 <main class="wrap">
 ${body}
 </main>
-<footer class="foot">© ${new Date().getFullYear()} taniacryptid · <a href="${admin ? "/admin" : "/login"}">${admin ? "Admin" : "Admin log in"}</a></footer>
+<footer class="foot">© ${new Date().getFullYear()} taniacryptid · <a href="/contact">contact</a> · <a href="${admin ? "/admin" : "/login"}">${admin ? "admin" : "admin log in"}</a></footer>
+${foot}
 </body>
 </html>`;
 }

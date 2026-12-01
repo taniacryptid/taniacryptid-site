@@ -6,10 +6,9 @@
 <title>taniacryptid</title>
 <meta name="description" content="taniacryptid — community builder and shrimpkeeper.">
 <meta name="theme-color" content="#0d1236">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&text=%E3%82%BF%E3%83%8B%E3%82%A2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="preload" href="/api/posts?limit=3" as="fetch" crossorigin>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
 <style>
   :root {
     color-scheme: dark;
@@ -245,7 +244,7 @@
     </section>
   </main>
 
-  <footer>© 2026 taniacryptid · <a href="/login">Admin log in</a></footer>
+  <footer>© 2026 taniacryptid · <a href="/apps">Apps</a> · <a href="/contact">Contact</a> · <a href="/login">Admin log in</a></footer>
 <script>
   // invite and password-reset emails link to the homepage; hand those off to the login page
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/login' + location.hash);
