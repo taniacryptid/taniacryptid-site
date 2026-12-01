@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blog editor · taniacryptid</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d1236">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Shrikhand&family=VT323&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0a0d2c">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 <style>
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -19,14 +17,14 @@
   .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .rows li {
     display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center;
-    padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 2px solid var(--outline);
+    padding: 12px 14px; border-radius: 0; background: var(--panel); border: 2px solid var(--outline);
   }
-  .thumb { width: 64px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--bg2); display: block; }
+  .thumb { width: 64px; height: 44px; border-radius: 0; object-fit: cover; background: var(--bg2); display: block; }
   .rows h3 { margin: 0; font-size: 18px; line-height: 1.25; }
   .meta { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
-  .pill { display: inline-block; padding: 0 8px; border-radius: 999px; font-family: "VT323", monospace; font-size: 17px; margin-right: 6px; }
+  .pill { display: inline-block; padding: 0 8px; border-radius: 999px; font-family: var(--f-mono); font-size: 13px; margin-right: 6px; }
   .pill.published { background: var(--teal); color: var(--outline); }
-  .pill.draft { background: var(--mustard); color: var(--outline); }
+  .pill.draft { background: transparent; color: var(--ink); border: 1px solid var(--muted); }
   .acts { display: flex; gap: 8px; }
   .acts .btn { padding: 6px 12px; font-size: 14px; }
 
@@ -39,14 +37,14 @@
   #title-in { font-size: 24px; font-weight: 700; }
   .slug-row { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
   .slug-row input { padding: 6px 9px; font-size: 14px; }
-  .cover-box { aspect-ratio: 16 / 10; border-radius: 12px; border: 2px dashed #2c2f6e; display: grid; place-items: center; overflow: hidden; background: var(--bg); margin-bottom: 10px; color: var(--muted); font-size: 14px; }
+  .cover-box { aspect-ratio: 16 / 10; border-radius: 0; border: 2px dashed var(--line); display: grid; place-items: center; overflow: hidden; background: var(--bg); margin-bottom: 10px; color: var(--muted); font-size: 14px; }
   .cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tabs { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
   .tabs button[aria-selected="true"] { background: var(--mustard); color: var(--outline); border-color: var(--outline); }
   .tabs .spacer { flex: 1; }
   .tabs .btn { padding: 5px 12px; font-size: 14px; }
   #body-in { min-height: 460px; font-size: 17px; }
-  #preview { min-height: 460px; padding: 18px 20px; border-radius: 10px; border: 2px solid #2c2f6e; background: var(--bg); }
+  #preview { min-height: 460px; padding: 18px 20px; border-radius: 0; border: 2px solid var(--line); background: var(--bg); }
   .status-line { font-size: 14px; color: var(--muted); margin: 0; }
 
   /* about page editor */
@@ -58,12 +56,12 @@
   .about-form .panel > .hint:first-of-type { margin-top: 0; }
   #a-bio { min-height: 260px; font-size: 17px; }
   .rep { display: grid; gap: 10px; margin: 12px 0; }
-  .rep-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px; border-radius: 10px; background: var(--bg); border: 2px solid #2c2f6e; }
+  .rep-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px; border-radius: 0; background: var(--bg); border: 2px solid var(--line); }
   .rep-row .pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; }
   .rep-row .stack2 { display: grid; gap: 8px; }
   .rep-row textarea { min-height: 72px; }
   .rep-row .btn { padding: 6px 10px; font-size: 14px; }
-  .photo-box { aspect-ratio: 4 / 5; max-width: 200px; border-radius: 12px; border: 2px dashed #2c2f6e; display: grid; place-items: center; overflow: hidden; background: var(--bg); margin-bottom: 10px; color: var(--muted); font-size: 14px; text-align: center; padding: 8px; }
+  .photo-box { aspect-ratio: 4 / 5; max-width: 200px; border-radius: 0; border: 2px dashed var(--line); display: grid; place-items: center; overflow: hidden; background: var(--bg); margin-bottom: 10px; color: var(--muted); font-size: 14px; text-align: center; padding: 8px; }
   .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .rep-row .trio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .check { display: flex; align-items: center; gap: 10px; font-weight: 700; }
@@ -80,10 +78,11 @@
   }
 </style>
 </head>
-<body>
+<body style="--c: var(--red)">
+<div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="masthead">
   <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community">community</a><a href="/livestreams">livestreams</a><a href="/admin">editor</a></nav>
+  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community">community</a><a href="/livestreams">livestreams</a><a href="/apps">apps</a><a href="/admin">editor</a></nav>
 </header>
 <main class="wrap">
   <p class="msg" id="msg" hidden></p>
@@ -93,7 +92,7 @@
   <section id="list-view" hidden>
     <div class="bar">
       <div>
-        <p class="overline">CH 00 / control room</p>
+        <p class="overline">Editor</p>
         <h1>Your posts</h1>
       </div>
       <div class="stack" style="justify-items:end">
@@ -131,10 +130,19 @@
         <a class="btn alt" href="/livestreams" target="_blank" rel="noopener">View</a>
       </div>
     </div>
+    <div class="panel about-card">
+      <div>
+        <h3>Apps page</h3>
+        <p class="meta" id="apps-meta">Links to your other apps</p>
+      </div>
+      <div class="acts">
+        <a class="btn" href="#apps">Edit Apps</a>
+        <a class="btn alt" href="/apps" target="_blank" rel="noopener">View</a>
+      </div>
+    </div>
     <ul class="rows" id="rows"></ul>
     <div class="empty" id="no-posts" hidden>
-      <div class="bars" aria-hidden="true"><i style="background:#c8c8c8"></i><i style="background:#d6cf2a"></i><i style="background:#2ec4d6"></i><i style="background:#3cc24a"></i><i style="background:#c83cc8"></i><i style="background:#d6332a"></i><i style="background:#2a3cd6"></i></div>
-      <div><p class="osdline">CH 01 / signal pending</p><p>No posts yet. Hit “New post” to write the first one.</p></div>
+      <p>No posts yet. Hit “New post” to write the first one.</p>
     </div>
   </section>
 
@@ -464,6 +472,47 @@
       </aside>
     </div>
   </form>
+  <!-- apps page editor -->
+  <form id="apps-view" class="about-form" hidden>
+    <div class="bar">
+      <div>
+        <a class="back" href="#" data-back style="margin-bottom:8px">← All posts</a>
+        <h1>Apps page</h1>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="panel">
+          <h2>Intro</h2>
+          <div class="field">
+            <label for="p-tagline">Tagline</label>
+            <input type="text" id="p-tagline" data-f="tagline" maxlength="300">
+          </div>
+          <div class="field">
+            <label for="p-intro">Intro</label>
+            <textarea id="p-intro" data-f="intro" style="min-height:120px"></textarea>
+            <p class="hint">Markdown. Leave empty to hide.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Apps</h2>
+          <p class="hint">Each app shows as a row with its name, a short description and a link. Use the arrows to reorder.</p>
+          <div class="rep" id="p-apps"></div>
+          <button class="btn alt" type="button" data-add="apps">+ Add app</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel stack">
+          <p class="status-line" data-status>Loading…</p>
+          <button class="btn" type="submit">Save changes</button>
+          <a class="btn alt" href="/apps" target="_blank" rel="noopener">View page ↗</a>
+        </div>
+        <button class="btn danger" type="button" data-reset>Reset to original text</button>
+      </aside>
+    </div>
+  </form>
   <input type="file" id="file-in" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
 </main>
 <script type="module">
@@ -520,14 +569,14 @@ function route() {
   show('');
   const m = location.hash.match(/^#edit=(\d+)$/);
   if (location.hash === '#about') openAbout();
-  else if (location.hash === '#community' || location.hash === '#livestreams') openPage(location.hash.slice(1));
+  else if (['#community', '#livestreams', '#apps'].includes(location.hash)) openPage(location.hash.slice(1));
   else if (location.hash === '#new') openEditor(null);
   else if (m) openEditor(Number(m[1]));
   else showList();
 }
 
 addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
-const views = ['list-view', 'edit-view', 'about-view', 'community-view', 'livestreams-view'];
+const views = ['list-view', 'edit-view', 'about-view', 'community-view', 'livestreams-view', 'apps-view'];
 const showView = id => views.forEach(v => { $(v).hidden = v !== id; });
 document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
   if (dirty && !confirm('Leave without saving your changes?')) e.preventDefault();
@@ -543,7 +592,7 @@ $('back-link').addEventListener('click', e => {
 async function showList() {
   dirty = false;
   showView('list-view');
-  ['about', 'community', 'livestreams'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
+  ['about', 'community', 'livestreams', 'apps'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
     $(`${slug}-meta`).textContent = a.updatedAt ? `Edited ${new Date(a.updatedAt).toLocaleString()}` : 'Showing the original text. Not edited yet.';
   }).catch(() => {}));
   document.title = 'Blog editor · taniacryptid';
@@ -755,6 +804,13 @@ const kinds = {
       <input type="text" data-k="handle" maxlength="80" aria-label="Handle" placeholder="@handle" value="${esc(v.handle)}">
       <input type="url" data-k="url" maxlength="1000" aria-label="Link" placeholder="https://…" value="${esc(v.url)}">
     </div>` },
+  apps: { box: 'p-apps', blank: { name: '', url: '', description: '' }, html: v => `<div class="stack2">
+      <div class="pair">
+        <input type="text" data-k="name" maxlength="120" aria-label="App name" placeholder="App name" value="${esc(v.name)}">
+        <input type="url" data-k="url" maxlength="1000" aria-label="Link" placeholder="https://…" value="${esc(v.url)}">
+      </div>
+      <input type="text" data-k="description" maxlength="500" aria-label="Short description" placeholder="Short description (optional)" value="${esc(v.description)}">
+    </div>` },
 };
 // datetime-local inputs work in the browser's time zone; the page stores UTC
 function toLocalInput(iso) {
@@ -869,6 +925,7 @@ $('a-photo-remove').addEventListener('click', () => { setPhoto(null); dirty = tr
 const pageForms = {
   community: { rows: { highlights: 'hl' }, label: 'Community page' },
   livestreams: { rows: { listings: 'listings', watchAt: 'watch', channels: 'chans' }, label: 'Livestreams page' },
+  apps: { rows: { apps: 'apps' }, label: 'Apps page' },
 };
 let commPhoto = null;
 function setCommPhoto(key) {
