@@ -172,6 +172,43 @@ h3 { margin: 0; font-family: var(--f-title); font-weight: 600; font-size: 20px; 
 .plain h3 + p { margin: 4px 0 0; color: var(--muted); }
 .portrait { display: block; width: 100%; max-width: 360px; margin: 0 0 36px; filter: grayscale(1) contrast(1.05); }
 .when { font-family: var(--f-mono); font-size: 19px; color: var(--muted); }
+/* Work page: an apps gallery, then personal works. The page runs wider so three apps fit in a row */
+.wrap:has(#apps) { max-width: 1040px; }
+.part { scroll-margin-top: 24px; }
+.part + .part { margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--line); }
+.part-head { margin-bottom: 28px; }
+.part-head h2 { font-size: clamp(30px, 4.4vw, 40px); }
+.prose.small { font-size: 17px; line-height: 1.7; max-width: 40em; margin-bottom: 28px; }
+
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.gallery li > a, .gallery li > .card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); background: var(--bg2); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.gallery li > a:hover, .gallery li > a:focus-visible { border-color: var(--tint); transform: translateY(-2px); }
+.gallery .tile { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; background: color-mix(in srgb, var(--tint) 22%, var(--bg)); border-bottom: 3px solid var(--tint); overflow: hidden; }
+.gallery .tile::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px); }
+.gallery .mono { font-family: var(--f-title); font-size: 72px; line-height: 1; color: var(--tint); text-shadow: 3px 3px 0 var(--outline); }
+.gallery .num { position: absolute; top: 10px; left: 12px; padding: 1px 6px; background: var(--tint); color: var(--outline); font-family: var(--f-mono); font-size: 17px; }
+.gallery .body { display: grid; gap: 6px; padding: 16px 18px 18px; flex: 1; align-content: start; }
+.gallery b { font-family: var(--f-title); font-weight: 600; font-size: 21px; }
+.gallery .sub { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.gallery .go { margin-top: auto; padding-top: 8px; font-family: var(--f-mono); font-size: 17px; color: var(--muted); }
+.gallery a:hover .go, .gallery a:hover b { color: var(--tint); }
+
+.works { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 40px; align-items: start; }
+.works.no-feature { grid-template-columns: minmax(0, 1fr); }
+.works .feature .note { font-size: 16px; }
+.streams { display: grid; gap: 28px; }
+.works.no-feature .streams { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; }
+.streams h3 { margin-bottom: 10px; font-size: 19px; }
+.streams .links b { font-size: 17px; }
+.streams .links > li > a, .streams .links > li > .row { padding: 12px 0; }
+.streams .when, .streams .links .go { font-size: 16px; }
+@media (max-width: 760px) { .works { grid-template-columns: minmax(0, 1fr); } }
+.find { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 32px 0 0; }
+.find .label { margin-right: 4px; }
+.find a { padding: 4px 10px; border: 1px solid var(--line); text-decoration: none; }
+.find a span { color: var(--muted); font-size: 0.9em; }
+.find a:hover, .find a:focus-visible { border-color: var(--c); color: var(--c); }
+@media (prefers-reduced-motion: reduce) { .gallery li > a { transition: none; } .gallery li > a:hover { transform: none; } }
 .onair { display: inline-flex; gap: 10px; align-items: baseline; margin-top: 20px; padding: 8px 14px; border: 1px solid var(--c); text-decoration: none; }
 .onair b { color: var(--c); font-family: var(--f-mono); font-size: 19px; text-transform: uppercase; }
 .screen { aspect-ratio: 16 / 9; background: var(--bg2); }

@@ -82,7 +82,7 @@
 <div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="masthead">
   <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community">community</a><a href="/livestreams">livestreams</a><a href="/apps">apps</a><a href="/admin">editor</a></nav>
+  <nav aria-label="Main"><a href="/about">about</a><a href="/blog">blog</a><a href="/community">community</a><a href="/work">work</a><a href="/admin">editor</a></nav>
 </header>
 <main class="wrap">
   <p class="msg" id="msg" hidden></p>
@@ -122,22 +122,12 @@
     </div>
     <div class="panel about-card">
       <div>
-        <h3>Livestreams page</h3>
-        <p class="meta" id="livestreams-meta">Schedule, replays and where to watch</p>
+        <h3>Work page</h3>
+        <p class="meta" id="work-meta">Apps gallery and personal works</p>
       </div>
       <div class="acts">
-        <a class="btn" href="#livestreams">Edit Livestreams</a>
-        <a class="btn alt" href="/livestreams" target="_blank" rel="noopener">View</a>
-      </div>
-    </div>
-    <div class="panel about-card">
-      <div>
-        <h3>Apps page</h3>
-        <p class="meta" id="apps-meta">Links to your other apps</p>
-      </div>
-      <div class="acts">
-        <a class="btn" href="#apps">Edit Apps</a>
-        <a class="btn alt" href="/apps" target="_blank" rel="noopener">View</a>
+        <a class="btn" href="#work">Edit Work</a>
+        <a class="btn alt" href="/work" target="_blank" rel="noopener">View</a>
       </div>
     </div>
     <ul class="rows" id="rows"></ul>
@@ -385,17 +375,42 @@
   </form>
 
   <!-- livestreams page editor -->
-  <form id="livestreams-view" class="about-form" hidden>
+  <!-- work page editor: the apps gallery and personal works (livestreams) share one page and one Save -->
+  <form id="work-view" class="about-form" hidden>
     <div class="bar">
       <div>
         <a class="back" href="#" data-back style="margin-bottom:8px">← All posts</a>
-        <h1>Livestreams page</h1>
+        <h1>Work page</h1>
       </div>
     </div>
     <div class="grid">
       <div>
+        <p class="overline" style="margin:0 0 12px">Apps gallery</p>
+        <div id="work-apps">
         <div class="panel">
-          <h2>Intro</h2>
+          <h2>Apps intro</h2>
+          <div class="field">
+            <label for="p-tagline">Tagline</label>
+            <input type="text" id="p-tagline" data-f="tagline" maxlength="300">
+          </div>
+          <div class="field">
+            <label for="p-intro">Intro</label>
+            <textarea id="p-intro" data-f="intro" style="min-height:120px"></textarea>
+            <p class="hint">Markdown. Leave empty to hide.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Apps</h2>
+          <p class="hint">Each app shows as a card in the gallery with its name, a short description and a link. Use the arrows to reorder.</p>
+          <div class="rep" id="p-apps"></div>
+          <button class="btn alt" type="button" data-add="apps">+ Add app</button>
+        </div>
+        </div>
+        <p class="overline" style="margin:36px 0 12px">Personal works</p>
+        <div id="work-livestreams">
+        <div class="panel">
+          <h2>Personal works intro</h2>
           <div class="field">
             <label for="l-tagline">Tagline</label>
             <input type="text" id="l-tagline" data-f="tagline" maxlength="300">
@@ -425,14 +440,14 @@
 
         <div class="panel">
           <h2>Schedule</h2>
-          <p class="hint">Upcoming streams show under “Coming up” and move to “Reruns” two hours after they start. Times are in your time zone; visitors see them in theirs. Add a replay link once a stream is over.</p>
+          <p class="hint">Upcoming streams show under “Coming up” and move to “Past streams” two hours after they start. Times are in your time zone; visitors see them in theirs. Add a replay link once a stream is over.</p>
           <div class="rep" id="l-listings"></div>
           <button class="btn alt" type="button" data-add="listings">+ Add stream</button>
         </div>
 
         <div class="panel">
           <h2>Featured presentation</h2>
-          <p class="hint">One replay to show in the big TV. YouTube links play right on the page. Leave the link empty to hide it.</p>
+          <p class="hint">One replay to show next to your streams. YouTube links play right on the page. Leave the link empty to hide it.</p>
           <div class="field">
             <label for="l-feat-title">Title</label>
             <input type="text" id="l-feat-title" data-f="featured.title" maxlength="160">
@@ -456,50 +471,10 @@
 
         <div class="panel">
           <h2>My own channels</h2>
-          <p class="hint">Your personal accounts, shown under “Public access”.</p>
+          <p class="hint">Your personal accounts, shown with the channels above under “Find me on”.</p>
           <div class="rep" id="l-chans"></div>
           <button class="btn alt" type="button" data-add="chans">+ Add account</button>
         </div>
-      </div>
-
-      <aside class="side">
-        <div class="panel stack">
-          <p class="status-line" data-status>Loading…</p>
-          <button class="btn" type="submit">Save changes</button>
-          <a class="btn alt" href="/livestreams" target="_blank" rel="noopener">View page ↗</a>
-        </div>
-        <button class="btn danger" type="button" data-reset>Reset to original text</button>
-      </aside>
-    </div>
-  </form>
-  <!-- apps page editor -->
-  <form id="apps-view" class="about-form" hidden>
-    <div class="bar">
-      <div>
-        <a class="back" href="#" data-back style="margin-bottom:8px">← All posts</a>
-        <h1>Apps page</h1>
-      </div>
-    </div>
-    <div class="grid">
-      <div>
-        <div class="panel">
-          <h2>Intro</h2>
-          <div class="field">
-            <label for="p-tagline">Tagline</label>
-            <input type="text" id="p-tagline" data-f="tagline" maxlength="300">
-          </div>
-          <div class="field">
-            <label for="p-intro">Intro</label>
-            <textarea id="p-intro" data-f="intro" style="min-height:120px"></textarea>
-            <p class="hint">Markdown. Leave empty to hide.</p>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>Apps</h2>
-          <p class="hint">Each app shows as a row with its name, a short description and a link. Use the arrows to reorder.</p>
-          <div class="rep" id="p-apps"></div>
-          <button class="btn alt" type="button" data-add="apps">+ Add app</button>
         </div>
       </div>
 
@@ -507,7 +482,7 @@
         <div class="panel stack">
           <p class="status-line" data-status>Loading…</p>
           <button class="btn" type="submit">Save changes</button>
-          <a class="btn alt" href="/apps" target="_blank" rel="noopener">View page ↗</a>
+          <a class="btn alt" href="/work" target="_blank" rel="noopener">View page ↗</a>
         </div>
         <button class="btn danger" type="button" data-reset>Reset to original text</button>
       </aside>
@@ -569,14 +544,15 @@ function route() {
   show('');
   const m = location.hash.match(/^#edit=(\d+)$/);
   if (location.hash === '#about') openAbout();
-  else if (['#community', '#livestreams', '#apps'].includes(location.hash)) openPage(location.hash.slice(1));
+  else if (location.hash === '#community') openPage('community');
+  else if (['#work', '#livestreams', '#apps'].includes(location.hash)) openWork();
   else if (location.hash === '#new') openEditor(null);
   else if (m) openEditor(Number(m[1]));
   else showList();
 }
 
 addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
-const views = ['list-view', 'edit-view', 'about-view', 'community-view', 'livestreams-view', 'apps-view'];
+const views = ['list-view', 'edit-view', 'about-view', 'community-view', 'work-view'];
 const showView = id => views.forEach(v => { $(v).hidden = v !== id; });
 document.querySelectorAll('[data-back]').forEach(a => a.addEventListener('click', e => {
   if (dirty && !confirm('Leave without saving your changes?')) e.preventDefault();
@@ -592,9 +568,13 @@ $('back-link').addEventListener('click', e => {
 async function showList() {
   dirty = false;
   showView('list-view');
-  ['about', 'community', 'livestreams', 'apps'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
-    $(`${slug}-meta`).textContent = a.updatedAt ? `Edited ${new Date(a.updatedAt).toLocaleString()}` : 'Showing the original text. Not edited yet.';
+  const edited = t => t ? `Edited ${new Date(t).toLocaleString()}` : 'Showing the original text. Not edited yet.';
+  ['about', 'community'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
+    $(`${slug}-meta`).textContent = edited(a.updatedAt);
   }).catch(() => {}));
+  Promise.all(WORK.map(slug => api(`/api/pages/${slug}`))).then(docs => {
+    $('work-meta').textContent = edited(latest(docs));
+  }).catch(() => {});
   document.title = 'Blog editor · taniacryptid';
   try {
     const posts = await api('/api/posts?all=1');
@@ -920,13 +900,16 @@ $('a-reset').addEventListener('click', async () => {
 $('a-photo-btn').addEventListener('click', () => { uploadTarget = 'photo'; $('file-in').click(); });
 $('a-photo-remove').addEventListener('click', () => { setPhoto(null); dirty = true; });
 
-// ---------- community + livestreams editors ----------
+// ---------- community + work editors ----------
 // Plain fields carry data-f="path.to.value"; repeatable rows map to a key in the page document
 const pageForms = {
-  community: { rows: { highlights: 'hl' }, label: 'Community page' },
-  livestreams: { rows: { listings: 'listings', watchAt: 'watch', channels: 'chans' }, label: 'Livestreams page' },
-  apps: { rows: { apps: 'apps' }, label: 'Apps page' },
+  community: { rows: { highlights: 'hl' }, label: 'Community page', scope: 'community-view' },
+  // The Work page is one editor over two saved documents: the apps gallery and the personal works (livestreams)
+  apps: { rows: { apps: 'apps' }, scope: 'work-apps' },
+  livestreams: { rows: { listings: 'listings', watchAt: 'watch', channels: 'chans' }, scope: 'work-livestreams' },
 };
+const WORK = ['apps', 'livestreams'];
+const latest = docs => docs.map(d => d.updatedAt).filter(Boolean).sort().pop() ?? null;
 let commPhoto = null;
 function setCommPhoto(key) {
   commPhoto = key;
@@ -943,7 +926,7 @@ function setPath(obj, path, value) {
 }
 
 function fillPage(slug, data) {
-  const form = $(`${slug}-view`);
+  const form = $(pageForms[slug].scope);
   form.querySelectorAll('[data-f]').forEach(el => {
     const v = getPath(data, el.dataset.f);
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
@@ -953,13 +936,13 @@ function fillPage(slug, data) {
     (data[key] ?? []).forEach(v => addRow(kind, v));
   });
   if (slug === 'community') setCommPhoto(data.spotlight?.photo ?? null);
-  form.querySelector('[data-status]').textContent = data.updatedAt ? `Saved ${new Date(data.updatedAt).toLocaleString()}` : 'Showing the original text';
+  form.querySelector('[data-status]')?.replaceChildren(data.updatedAt ? `Saved ${new Date(data.updatedAt).toLocaleString()}` : 'Showing the original text');
   dirty = false;
 }
 
 function readPage(slug) {
   const out = {};
-  $(`${slug}-view`).querySelectorAll('[data-f]').forEach(el => setPath(out, el.dataset.f, el.type === 'checkbox' ? el.checked : el.value));
+  $(pageForms[slug].scope).querySelectorAll('[data-f]').forEach(el => setPath(out, el.dataset.f, el.type === 'checkbox' ? el.checked : el.value));
   Object.entries(pageForms[slug].rows).forEach(([key, kind]) => { out[key] = readRows(kind); });
   if (slug === 'community') out.spotlight.photo = commPhoto;
   return out;
@@ -973,8 +956,9 @@ async function openPage(slug) {
   catch (err) { showErr(err); }
 }
 
-Object.keys(pageForms).forEach(slug => {
-  const form = $(`${slug}-view`);
+// Community: one document, one form
+{
+  const form = $('community-view');
   form.addEventListener('input', () => { dirty = true; });
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -982,18 +966,53 @@ Object.keys(pageForms).forEach(slug => {
     btn.disabled = true;
     show('');
     try {
-      fillPage(slug, await api(`/api/pages/${slug}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(readPage(slug)) }));
-      show(`${pageForms[slug].label} saved. It’s live now.`, 'ok');
+      fillPage('community', await api('/api/pages/community', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(readPage('community')) }));
+      show('Community page saved. It’s live now.', 'ok');
     } catch (err) { showErr(err); }
     finally { btn.disabled = false; }
   });
   form.querySelector('[data-reset]').addEventListener('click', async () => {
-    if (!confirm(`Replace the ${pageForms[slug].label} with the original text? Your edits will be lost.`)) return;
+    if (!confirm('Replace the Community page with the original text? Your edits will be lost.')) return;
     try {
-      fillPage(slug, await api(`/api/pages/${slug}/reset`, { method: 'POST' }));
-      show(`${pageForms[slug].label} reset to the original text.`, 'ok');
+      fillPage('community', await api('/api/pages/community/reset', { method: 'POST' }));
+      show('Community page reset to the original text.', 'ok');
     } catch (err) { showErr(err); }
   });
+}
+
+// Work: one form that saves the apps gallery and the personal works together
+const workForm = $('work-view');
+function fillWork(docs) {
+  WORK.forEach((slug, i) => fillPage(slug, docs[i]));
+  const t = latest(docs);
+  workForm.querySelector('[data-status]').textContent = t ? `Saved ${new Date(t).toLocaleString()}` : 'Showing the original text';
+  dirty = false;
+}
+async function openWork() {
+  showView('work-view');
+  document.title = 'Work page · taniacryptid';
+  workForm.querySelector('[data-status]').textContent = 'Loading…';
+  try { fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}`)))); }
+  catch (err) { showErr(err); }
+}
+workForm.addEventListener('input', () => { dirty = true; });
+workForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = workForm.querySelector('[type=submit]');
+  btn.disabled = true;
+  show('');
+  try {
+    fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(readPage(slug)) }))));
+    show('Work page saved. It’s live now.', 'ok');
+  } catch (err) { showErr(err); }
+  finally { btn.disabled = false; }
+});
+workForm.querySelector('[data-reset]').addEventListener('click', async () => {
+  if (!confirm('Replace the Work page with the original text? Your edits will be lost.')) return;
+  try {
+    fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}/reset`, { method: 'POST' }))));
+    show('Work page reset to the original text.', 'ok');
+  } catch (err) { showErr(err); }
 });
 
 // ---------- gate: admins only (runs last, once everything above is set up) ----------

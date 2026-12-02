@@ -11,7 +11,7 @@
 <link rel="preload" href="/fonts/shrikhand-fR7T7bMJwrA4KR.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="preload" href="/api/posts?limit=3" as="fetch" crossorigin>
-<script type="speculationrules">{"prerender":[{"urls":["/","/blog","/about","/community","/livestreams","/apps","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"urls":["/","/about","/blog","/community","/work","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
 <style>
   :root {
     color-scheme: dark;
@@ -226,11 +226,10 @@
       <p class="tag">community builder and shrimpkeeper</p>
       <nav aria-label="Main">
         <ul class="guide">
-          <li><a href="/blog" style="--cc: var(--red)" data-name="blog"><span class="ch">01</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
-          <li><a href="/about" style="--cc: var(--mustard)" data-name="about"><span class="ch">02</span><span class="nm">about</span><span class="ds">who I am</span></a></li>
-          <li><a href="/community" style="--cc: var(--teal)" data-name="community"><span class="ch">03</span><span class="nm">community</span><span class="ds">programs I run</span></a></li>
-          <li><a href="/livestreams" style="--cc: var(--pink)" data-name="livestreams"><span class="ch">04</span><span class="nm">livestreams</span><span class="ds">showcases and streams</span></a></li>
-          <li><a href="/contact" style="--cc: var(--sky)" data-name="contact"><span class="ch">05</span><span class="nm">contact</span><span class="ds">say hello</span></a></li>
+          <li><a href="/about" style="--cc: var(--mustard)" data-name="about" data-prog="2"><span class="ch">01</span><span class="nm">about</span><span class="ds">who I am</span></a></li>
+          <li><a href="/blog" style="--cc: var(--red)" data-name="blog" data-prog="1"><span class="ch">02</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
+          <li><a href="/community" style="--cc: var(--teal)" data-name="community" data-prog="3"><span class="ch">03</span><span class="nm">community</span><span class="ds">programs I run</span></a></li>
+          <li><a href="/work" style="--cc: var(--pink)" data-name="work" data-prog="4"><span class="ch">04</span><span class="nm">work</span><span class="ds">apps and streams</span></a></li>
         </ul>
       </nav>
       <p class="hint">Hover a channel, click Buddy, or press <kbd>↑</kbd> <kbd>↓</kbd> to flip. Double-click Buddy for a surprise.</p>
@@ -247,14 +246,14 @@
       <div class="empty" id="no-posts">
         <div class="bars" aria-hidden="true"><i style="background:#c8c8c8"></i><i style="background:#d6cf2a"></i><i style="background:#2ec4d6"></i><i style="background:#3cc24a"></i><i style="background:#c83cc8"></i><i style="background:#d8342a"></i><i style="background:#2a3ed6"></i></div>
         <div>
-          <p class="osdline">CH 01 / signal pending</p>
+          <p class="osdline">CH 02 / signal pending</p>
           <p>No posts yet. The first one airs soon.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© 2026 taniacryptid · <a href="/apps">Apps</a> · <a href="/contact">Contact</a> · <a href="/login">Admin log in</a></footer>
+  <footer>© 2026 taniacryptid · <a href="/contact">Contact</a> · <a href="/login">Admin log in</a></footer>
 <script>
   // invite and password-reset emails link to the homepage; hand those off to the login page
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/login' + location.hash);
@@ -813,6 +812,9 @@ void main() {
   /* ---------- channel state (works even without WebGL) ---------- */
   let ch = 0, switchT = 0, t = 0, userTouched = false, nextSurf = 3, osdTimer = 0;
   const NAMES = ['test card', ...links.map(a => a.dataset.name)];
+  const CHANNELS = links.length;
+  // which shader program each channel plays (0 is the test card), so the guide can be reordered
+  const PROG = [0, ...links.map(a => +a.dataset.prog)];
   const cssVar = (node, name) => getComputedStyle(node).getPropertyValue(name).trim();
   const hexRGB = h => {
     h = h.replace('#', '');
@@ -850,7 +852,7 @@ void main() {
     if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
     e.preventDefault();
     const cur = Math.max(1, ch);
-    const n = e.key === 'ArrowDown' ? (ch === 0 ? 1 : cur % 5 + 1) : ((cur + 3) % 5) + 1;
+    const n = e.key === 'ArrowDown' ? (ch === 0 ? 1 : cur % CHANNELS + 1) : ((cur + CHANNELS - 2) % CHANNELS) + 1;
     links[n - 1].focus();
   });
 
@@ -959,7 +961,7 @@ void main() {
     if (!onBuddy(e)) return;
     touch();
     clearTimeout(clickTimer);
-    clickTimer = setTimeout(() => setChannel(ch % 5 + 1), 230);   // wait to see if it’s a double-click
+    clickTimer = setTimeout(() => setChannel(ch % CHANNELS + 1), 230);   // wait to see if it’s a double-click
   });
   canvas.addEventListener('dblclick', e => {
     if (!onBuddy(e)) return;
@@ -975,7 +977,7 @@ void main() {
     t += dt;
 
     // idle channel surfing until someone interacts
-    if (!userTouched && !reduce.matches && t > nextSurf) { setChannel(ch % 5 + 1); nextSurf = t + 5.5; }
+    if (!userTouched && !reduce.matches && t > nextSurf) { setChannel(ch % CHANNELS + 1); nextSurf = t + 5.5; }
 
     // the set turns a little toward the cursor, with a springy settle
     const r = hero.getBoundingClientRect();
@@ -1002,7 +1004,7 @@ void main() {
     gl.uniform1f(U.uScale, scale);
     gl.uniform2f(U.uRot, rot.x, rot.y);
     gl.uniform1f(U.uTime, t);
-    gl.uniform1f(U.uCh, ch);
+    gl.uniform1f(U.uCh, PROG[ch]);
     gl.uniform1f(U.uSw, sw);
     gl.uniform1f(U.uHop, hop.y);
     gl.uniform1f(U.uRoar, t < roarUntil ? 1 : 0);

@@ -128,7 +128,7 @@ export function renderCommunity(c: Community) {
 
 <header class="masthead">
   <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/blog">blog</a><a href="/about">about</a><a href="/community" aria-current="page">community</a><a href="/livestreams">livestreams</a><a href="/contact">contact</a></nav>
+  <nav aria-label="Main"><a href="/about">about</a><a href="/blog">blog</a><a href="/community" aria-current="page">community</a><a href="/work">work</a></nav>
 </header>
 
 <header class="poster">
