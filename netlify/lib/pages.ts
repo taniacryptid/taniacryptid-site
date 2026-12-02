@@ -28,10 +28,5 @@ export const safeUrl = (v: unknown) => {
   return /^(https?:\/\/|mailto:|\/(?!\/))/i.test(s) ? s : "";
 };
 
-// Same CDN caching for every editable page; saving it purges the page's tag
-export const pageHeaders = (tag: string, maxAge = 86400) => ({
-  "Content-Type": "text/html; charset=utf-8",
-  "Cache-Control": "public, max-age=0, must-revalidate",
-  "Netlify-CDN-Cache-Control": `public, durable, max-age=${maxAge}, stale-while-revalidate=60`,
-  "Netlify-Cache-Tag": tag,
-});
+// CDN caching lives in cache.ts so data-free pages can use it without loading the database
+export { pageHeaders } from "./cache.js";

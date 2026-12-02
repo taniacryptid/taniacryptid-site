@@ -1,5 +1,6 @@
 import type { Config, Context } from "@netlify/functions";
 import { getAdmin } from "../lib/auth.js";
+import { cdnHeaders } from "../lib/cache.js";
 import { card, coverUrl, emptyState, esc, fmtDate, page, renderBody } from "../lib/html.js";
 import { getBySlug, listPublished } from "../lib/posts.js";
 
@@ -10,11 +11,7 @@ const html = (body: string, status = 200, cache = true) =>
       "Content-Type": "text/html; charset=utf-8",
       // Cached at the CDN until a post changes; the posts API purges the "posts" tag on every write
       ...(cache
-        ? {
-            "Cache-Control": "public, max-age=0, must-revalidate",
-            "Netlify-CDN-Cache-Control": "public, durable, max-age=86400, stale-while-revalidate=60",
-            "Netlify-Cache-Tag": "posts",
-          }
+        ? cdnHeaders("posts")
         : { "Cache-Control": "private, no-store" }),
     },
   });
