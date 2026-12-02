@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import { esc, page } from "./html.js";
+import { esc } from "./html.js";
 import { list, loadPage, safeUrl, str } from "./pages.js";
 
 // Everything on the Apps page that can be changed from the admin editor. The intro accepts Markdown.
@@ -12,7 +12,11 @@ export type Apps = {
 export const defaultApps: Apps = {
   tagline: "Other things I've made.",
   intro: "",
-  apps: [],
+  apps: [
+    { name: "Cozy Canvas", url: "https://cozy-canvas.netlify.app/", description: "A cozy studio for drawing pixel art from your own reference photos, from 8×8 icons to 64×64 sprites, with frame-by-frame animation." },
+    { name: "The Filter Feed", url: "https://thefilterfeed.netlify.app/", description: "A pixel-art community aquarium you can feed, plus field notes from a home fishkeeping log." },
+    { name: "Template Studio", url: "https://live-template-generator.netlify.app/", description: "Make your own scene: action-poster graphics for livestreams, workshops and video." },
+  ],
 };
 
 // Normalise whatever the editor sends into a valid Apps document
@@ -35,26 +39,27 @@ const host = (url: string) => {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
 };
 
-export function renderApps(a: Apps) {
-  const body = `<section class="intro">
-  <p class="overline"><span class="ch">CH 06</span>Side projects</p>
-  <h1>Apps</h1>
+// The first part of the Work page: a gallery of app cards. Each card opens with a "title card"
+// (its number and first letter) tinted in one of the site's channel colors, cycling through them.
+const TINTS = ["var(--red)", "var(--mustard)", "var(--teal)", "var(--pink)", "var(--sky)", "var(--green)"];
+
+export function appsSection(a: Apps) {
+  return `<section class="part" id="apps" aria-labelledby="apps-h">
+<header class="part-head">
+  <p class="overline">Side projects</p>
+  <h2 id="apps-h">Apps</h2>
   ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
-</section>
+</header>
 
-${a.intro ? `<div class="prose" style="margin-bottom:40px">${md(a.intro)}</div>` : ""}
+${a.intro ? `<div class="prose" style="margin-bottom:32px">${md(a.intro)}</div>` : ""}
 
-${a.apps.length ? `<ul class="links">
-  ${a.apps.map((app) => {
-    const inner = `<b>${esc(app.name || host(app.url) || app.url)}</b>${app.description ? `<span class="sub">${esc(app.description)}</span>` : ""}${app.url ? `<span class="go">${esc(host(app.url) || "Open")} →</span>` : ""}`;
-    return `<li>${app.url ? `<a href="${esc(app.url)}"${ext(app.url)}>${inner}</a>` : `<div class="row">${inner}</div>`}</li>`;
+${a.apps.length ? `<ul class="gallery">
+  ${a.apps.map((app, i) => {
+    const name = app.name || host(app.url) || app.url;
+    const inner = `<span class="tile" aria-hidden="true"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="mono">${esc([...name][0] ?? "")}</span></span>
+      <span class="body"><b>${esc(name)}</b>${app.description ? `<span class="sub">${esc(app.description)}</span>` : ""}${app.url ? `<span class="go">${esc(host(app.url) || "Open")} →</span>` : ""}</span>`;
+    return `<li style="--tint: ${TINTS[i % TINTS.length]}">${app.url ? `<a href="${esc(app.url)}"${ext(app.url)}>${inner}</a>` : `<div class="card">${inner}</div>`}</li>`;
   }).join("\n  ")}
-</ul>` : `<div class="empty"><p>Nothing listed yet.</p></div>`}`;
-
-  return page({
-    title: "Apps · taniacryptid",
-    description: a.tagline || "Apps made by taniacryptid.",
-    body,
-    current: "/apps",
-  });
+</ul>` : `<div class="empty"><p>Nothing listed yet.</p></div>`}
+</section>`;
 }

@@ -1,5 +1,5 @@
 import { marked } from "marked";
-import { esc, page } from "./html.js";
+import { esc } from "./html.js";
 import { list, loadPage, safeUrl, storePage, str } from "./pages.js";
 
 // Everything on the Livestreams page that can be changed from the admin editor.
@@ -98,13 +98,8 @@ function listing(l: Livestreams["listings"][number], past: boolean) {
   </div></li>`;
 }
 
-const linkRow = (name: string, sub: string, url: string) => {
-  const inner = `<b>${esc(name)}</b>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}${url ? `<span class="go">Visit →</span>` : ""}`;
-  return `<li>${url ? `<a href="${esc(url)}"${ext(url)}>${inner}</a>` : `<div class="row">${inner}</div>`}</li>`;
-};
-
 // Switches listing times to the visitor's time zone
-const LOCAL_TIMES = `<script>
+export const LOCAL_TIMES = `<script>
 document.querySelectorAll('time[data-local]').forEach(t => {
   const d = new Date(t.getAttribute('datetime'));
   t.textContent = t.dataset.local === 'day'
@@ -113,63 +108,58 @@ document.querySelectorAll('time[data-local]').forEach(t => {
 });
 </script>`;
 
-export function renderLivestreams(s: Livestreams) {
+// How many streams each list shows
+const SHOWN = 4;
+
+// The second part of the Work page, "Personal works": the featured replay beside the next few
+// streams and the latest past ones, then a row of links to where I stream
+export function livestreamsSection(s: Livestreams) {
   const now = Date.now();
   const sorted = [...s.listings].sort((a, b) => a.start.localeCompare(b.start));
-  const upcoming = sorted.filter((l) => new Date(l.start).getTime() + RUNTIME > now);
-  const past = sorted.filter((l) => new Date(l.start).getTime() + RUNTIME <= now).reverse().slice(0, 12);
+  const upcoming = sorted.filter((l) => new Date(l.start).getTime() + RUNTIME > now).slice(0, SHOWN);
+  const past = sorted.filter((l) => new Date(l.start).getTime() + RUNTIME <= now).reverse().slice(0, SHOWN);
   const yt = s.featured.url ? youTubeId(s.featured.url) : null;
+  const where = [
+    ...s.channels.map((c) => ({ name: c.name, sub: c.handle, url: c.url })),
+    ...s.watchAt.filter((w) => w.url).map((w) => ({ name: w.name || w.url, sub: "", url: w.url })),
+  ];
 
-  const body = `<section class="intro">
-  <p class="overline"><span class="ch">CH 04</span>Late night listings</p>
-  <h1>Livestreams</h1>
+  return `<section class="part" id="livestreams" aria-labelledby="livestreams-h">
+<header class="part-head">
+  <p class="overline">Streams and showcases</p>
+  <h2 id="livestreams-h">Personal works</h2>
   ${s.tagline ? `<p class="tagline">${esc(s.tagline)}</p>` : ""}
   ${s.live.on ? `<a class="onair" href="${esc(s.live.url || (s.featured.url ? "#watch" : "#guide-h"))}"${ext(s.live.url)}><b>On air now</b>${s.live.title ? `<span>${esc(s.live.title)}</span>` : ""}<span>→</span></a>` : ""}
-</section>
+</header>
 
-${s.intro ? `<div class="prose">${md(s.intro)}</div>` : ""}
+${s.intro ? `<div class="prose small">${md(s.intro)}</div>` : ""}
 
-${s.featured.url ? `<section class="section" id="watch" aria-labelledby="feat-h">
-  <h2 id="feat-h">${esc(s.featured.title || "Featured")}</h2>
+<div class="works${s.featured.url ? "" : " no-feature"}">
+${s.featured.url ? `<div class="feature" id="watch">
   ${yt
     ? `<div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(s.featured.title || "Featured stream")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
     : `<p><a class="btn" href="${esc(s.featured.url)}"${ext(s.featured.url)}>Watch ${esc(s.featured.title || "the replay")} →</a></p>`}
-  ${s.featured.note ? `<p class="note">${mdInline(s.featured.note)}</p>` : ""}
-</section>` : ""}
+  ${s.featured.title && yt ? `<p class="note"><b>${esc(s.featured.title)}</b>${s.featured.note ? ` · ${mdInline(s.featured.note)}` : ""}</p>` : s.featured.note ? `<p class="note">${mdInline(s.featured.note)}</p>` : ""}
+</div>` : ""}
 
-<section class="section" aria-labelledby="guide-h">
-  <h2 id="guide-h">Coming up</h2>
-  ${upcoming.length ? `<ol class="links">
-    ${upcoming.map((l) => listing(l, false)).join("\n    ")}
-  </ol>` : `<div class="empty"><p>Nothing on the schedule yet.</p></div>`}
-</section>
+<div class="streams">
+  <section aria-labelledby="guide-h">
+    <h3 id="guide-h">Coming up</h3>
+    ${upcoming.length ? `<ol class="links">
+      ${upcoming.map((l) => listing(l, false)).join("\n      ")}
+    </ol>` : `<p class="note">Nothing on the schedule yet.</p>`}
+  </section>
+  ${past.length ? `<section aria-labelledby="rerun-h">
+    <h3 id="rerun-h">Past streams</h3>
+    <ol class="links">
+      ${past.map((l) => listing(l, true)).join("\n      ")}
+    </ol>
+  </section>` : ""}
+</div>
+</div>
 
-${past.length ? `<section class="section" aria-labelledby="rerun-h">
-  <h2 id="rerun-h">Past streams</h2>
-  <ol class="links">
-    ${past.map((l) => listing(l, true)).join("\n    ")}
-  </ol>
-</section>` : ""}
-
-${s.watchAt.length ? `<section class="section" aria-labelledby="lineup-h">
-  <h2 id="lineup-h">Where I stream</h2>
-  <ul class="links">
-    ${s.watchAt.map((w) => linkRow(w.name || w.url, w.note, w.url)).join("\n    ")}
-  </ul>
-</section>` : ""}
-
-${s.channels.length ? `<section class="section" aria-labelledby="own-h">
-  <h2 id="own-h">My channels</h2>
-  <ul class="links">
-    ${s.channels.map((c) => linkRow(c.name, c.handle, c.url)).join("\n    ")}
-  </ul>
-</section>` : ""}`;
-
-  return page({
-    title: "Livestreams · taniacryptid",
-    description: s.tagline || "Livestreams and showcases with taniacryptid.",
-    body,
-    current: "/livestreams",
-    foot: LOCAL_TIMES,
-  });
+${where.length ? `<p class="find"><span class="label">Find me on</span>${where
+    .map((w) => `<a href="${esc(w.url)}"${ext(w.url)}>${esc(w.name)}${w.sub ? ` <span>${esc(w.sub)}</span>` : ""}</a>`)
+    .join("")}</p>` : ""}
+</section>`;
 }

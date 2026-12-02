@@ -34,7 +34,7 @@ Off the clock I'm pulled toward stories of every kind: late-night creature featu
   ],
   directives: [
     { title: "Build the community", body: "Run programs that help people find each other, learn together and ship things they're proud of. [See the programs](/community)." },
-    { title: "Put people on screen", body: "Host livestreams and showcases so great work gets the spotlight it deserves. [Tune in](/livestreams)." },
+    { title: "Put people on screen", body: "Host livestreams and showcases so great work gets the spotlight it deserves. [Tune in](/work#livestreams)." },
     { title: "Collect good stories", body: "Watch, read and play widely, then write about what stuck. [Read the blog](/blog)." },
     { title: "Protect the vibes", body: "Keep every space kind, curious and a little bit weird. No exceptions." },
   ],
@@ -81,7 +81,7 @@ export function renderAbout(a: About) {
   const photo = a.photo ? coverUrl(a.photo, "card") : DEFAULT_PHOTO;
 
   const body = `<section class="intro">
-  <p class="overline"><span class="ch">CH 02</span>About</p>
+  <p class="overline"><span class="ch">CH 01</span>About</p>
   <h1>${esc(a.heading)}</h1>
   ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
 </section>

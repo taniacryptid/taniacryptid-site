@@ -27,11 +27,10 @@ export const emptyState = (msg: string) => `<div class="empty"><p>${esc(msg)}</p
 
 // Main navigation for every page except the homepage. Contact lives in the footer.
 const NAV = [
-  ["/blog", "blog"],
   ["/about", "about"],
+  ["/blog", "blog"],
   ["/community", "community"],
-  ["/livestreams", "livestreams"],
-  ["/apps", "apps"],
+  ["/work", "work"],
 ] as const;
 
 // Each page keeps its channel color from the homepage TV guide
@@ -39,16 +38,15 @@ const CHANNEL_COLOR: Record<string, string> = {
   "/blog": "var(--red)",
   "/about": "var(--mustard)",
   "/community": "var(--teal)",
-  "/livestreams": "var(--pink)",
+  "/work": "var(--pink)",
   "/contact": "var(--sky)",
-  "/apps": "var(--green)",
 };
 
 export const BARS = `<div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
 
 // Nav pages are prerendered as soon as a page is idle, so a tap on a phone (which never hovers)
 // is instant too. Every other internal link still prerenders on hover or touch.
-const SPECULATION = `<script type="speculationrules">{"prerender":[{"urls":["/","/blog","/about","/community","/livestreams","/apps","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>`;
+const SPECULATION = `<script type="speculationrules">{"prerender":[{"urls":["/","/about","/blog","/community","/work","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>`;
 
 // The Latin files of the fonts every inner page shows first, fetched before the CSS asks for them
 // so text renders in its real face instead of swapping in after a fallback.
