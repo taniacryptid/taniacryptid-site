@@ -24,6 +24,17 @@
   --f-mono: "VT323", ui-monospace, monospace;
 }
 
+/* ---------- page-to-page transitions ----------
+   Moving between pages crossfades instead of cutting to a blank screen. The test-card bars and
+   masthead keep their place, so only the page content changes, like flipping channels. */
+@view-transition { navigation: auto; }
+.bars-top { view-transition-name: bars; }
+.masthead { view-transition-name: masthead; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; font-variant-ligatures: no-common-ligatures; }
 body {

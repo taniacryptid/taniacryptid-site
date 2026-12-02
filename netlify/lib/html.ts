@@ -46,7 +46,15 @@ const CHANNEL_COLOR: Record<string, string> = {
 
 export const BARS = `<div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
 
-const SPECULATION = `<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>`;
+// Nav pages are prerendered as soon as a page is idle, so a tap on a phone (which never hovers)
+// is instant too. Every other internal link still prerenders on hover or touch.
+const SPECULATION = `<script type="speculationrules">{"prerender":[{"urls":["/","/blog","/about","/community","/livestreams","/apps","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>`;
+
+// The Latin files of the fonts every inner page shows first, fetched before the CSS asks for them
+// so text renders in its real face instead of swapping in after a fallback.
+const FONT_PRELOADS = ["instrument-sans-oedPibnr0SZe1Q", "pixelify-sans-v1TxGDR9Jn0Eiw", "vt323-p0ihIEF2isfFJU", "shrikhand-fR7T7bMJwrA4KR"]
+  .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
+  .join("\n");
 
 export function renderBody(md: string) {
   return marked.parse(md, { async: false }) as string;
@@ -68,6 +76,7 @@ export function page({ title, description, body, admin, current, head = "", foot
 ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 ${noindex ? `<meta name="robots" content="noindex">` : ""}
 <meta name="theme-color" content="#0a0d2c">
+${FONT_PRELOADS}
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
 ${SPECULATION}

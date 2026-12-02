@@ -1,6 +1,6 @@
 import type { Config } from "@netlify/functions";
-import { renderCommunityWip } from "../lib/community.js";
-import { pageHeaders } from "../lib/pages.js";
+import { pageHeaders } from "../lib/cache.js";
+import { renderCommunityWip } from "../lib/community-wip.js";
 
 // Temporarily serves a blank work-in-progress page. To restore the full page, render
 // renderCommunity(await getCommunity()) from ../lib/community.js again.

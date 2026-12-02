@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import { posts } from "../../db/schema.js";
 import { requireAdmin } from "../lib/auth.js";
+import { cdnHeaders } from "../lib/cache.js";
 import { getById, listAll, listPublished, slugify, summary, uniqueSlug } from "../lib/posts.js";
 
 type Input = {
@@ -69,11 +70,7 @@ export default async (req: Request, context: Context) => {
     const category = url.searchParams.get("category") || undefined;
     // Public list (used by the homepage): cached at the CDN until a post changes, like the blog pages
     return Response.json((await listPublished({ limit, category })).map(summary), {
-      headers: {
-        "Cache-Control": "public, max-age=0, must-revalidate",
-        "Netlify-CDN-Cache-Control": "public, durable, max-age=86400, stale-while-revalidate=60",
-        "Netlify-Cache-Tag": "posts",
-      },
+      headers: cdnHeaders("posts"),
     });
   }
 
