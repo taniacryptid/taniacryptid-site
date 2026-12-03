@@ -1,23 +1,24 @@
 /* Kaiju-poster page: channel 03 of the homepage TV, tuned in.
-   Shares the site's masthead, footer and core fonts (Shrikhand, VT323, Instrument Sans);
-   Anton does the poster lettering. */
+   Shares the site's masthead, footer and core fonts (Pixelify Sans titles, JetBrains Mono, Inter);
+   Archivo does the poster labels. */
 :root {
   color-scheme: dark;
-  --night: #04161a;
+  --night: #000;
   --deep: #072a2e;
   --sea: #0e4a4c;
-  --teal: #2ec4b6;
-  --teal-hot: #6ff5e6;
-  --cream: #f4e6c1;
-  --paper: #efe2bf;
-  --red: #ff5a3c;
-  --mustard: #ffc23d;
-  --ink: #071012;
+  --teal: #00e8d5;
+  --teal-hot: #7dfff0;
+  --cream: #fff6e5;
+  --paper: #fff1d0;
+  --red: #ff2b3a;
+  --mustard: #ffd400;
+  --ink: #000;
   --muted: #9cc9c2;
-  --f-display: "Shrikhand", Georgia, serif;
-  --f-action: "Anton", Impact, "Arial Narrow", sans-serif;
-  --f-signal: "VT323", "Courier New", monospace;
-  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-display: "Libre Franklin", "Arial Black", sans-serif;
+  --f-pixel: "Pixelify Sans", "Site Mono", monospace;   /* titles */
+  --f-action: "Archivo", "Arial Narrow", sans-serif;
+  --f-signal: "Site Mono", "Courier New", monospace;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(1rem, 5vw, 4rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,11 +38,11 @@ p { max-width: 68ch; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 28px;
   padding: calc(22px + env(safe-area-inset-top, 0px)) var(--pad) 22px;
 }
-.brand { font-family: var(--f-display); font-size: 28px; color: var(--cream); text-decoration: none; text-shadow: 3px 3px 0 var(--red); }
-.masthead nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--f-signal); font-size: 22px; }
+.brand { font-family: var(--f-pixel); font-weight: 700; font-size: 28px; color: var(--red); text-decoration: none; text-shadow: 2px 2px 0 #000, 4px 4px 0 #5e0f16; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--f-pixel); font-weight: 600; font-size: 19px; letter-spacing: 0.02em; }
 .masthead nav a { color: var(--muted); text-decoration: none; }
 .masthead nav a:hover { color: var(--cream); }
-.masthead nav a[aria-current] { color: var(--teal); }
+.masthead nav a[aria-current] { color: var(--teal); text-shadow: 2px 2px 0 #000; }
 
 /* ---------- hero: the one-sheet poster ---------- */
 .poster {
@@ -61,7 +62,7 @@ p { max-width: 68ch; }
 .sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .beam {
   position: absolute; bottom: -10%; width: 9rem; height: 130%;
-  background: linear-gradient(to top, rgba(111,245,230,.32), transparent 85%);
+  background: linear-gradient(to top, rgba(125,255,240,.32), transparent 85%);
   clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
   transform-origin: 50% 100%;
 }
@@ -93,10 +94,10 @@ p { max-width: 68ch; }
 .overline .ch { color: var(--ink); background: var(--teal); padding: 0 .35em; margin-right: .3em; }
 .overline .kana { font-family: "Dela Gothic One", var(--f-action); color: var(--cream); margin-left: .6em; font-size: .9em; }
 h1 {
-  margin: 0; font-family: var(--f-action); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(4rem, 15vw, 11.5rem); line-height: .85; letter-spacing: .01em;
-  color: var(--cream); transform: rotate(-3deg); transform-origin: 0 100%;
-  text-shadow: 5px 5px 0 var(--teal), 10px 10px 0 var(--ink);
+  margin: 0; font-family: var(--f-pixel); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(3rem, 11vw, 8.5rem); line-height: .9;
+  color: var(--mustard); transform: rotate(-3deg); transform-origin: 0 100%;
+  text-shadow: 5px 5px 0 var(--red), 10px 10px 0 var(--ink);
 }
 .tagline {
   margin: 1.6rem 0 0; font-family: var(--f-display); font-size: clamp(1.35rem, 3vw, 2.2rem); line-height: 1.15;
@@ -114,9 +115,9 @@ h1 {
 /* ---------- sections ---------- */
 section { padding: 5rem var(--pad); }
 h2 {
-  margin: 0 0 .4rem; font-family: var(--f-action); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: .95; letter-spacing: .02em;
-  color: var(--teal); text-shadow: 4px 4px 0 var(--ink);
+  margin: 0 0 .4rem; font-family: var(--f-pixel); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: .95;
+  color: var(--teal); text-shadow: 3px 3px 0 var(--ink), 6px 6px 0 #00524b;
 }
 .label {
   margin: 0 0 1.8rem; font-family: var(--f-signal); font-size: 1.3rem;
@@ -153,7 +154,7 @@ h2 {
 .kicker {
   display: inline-block; margin: 0 0 .9rem; padding: .15rem .6rem;
   font-family: var(--f-action); text-transform: uppercase; letter-spacing: .12em; font-size: .95rem;
-  background: var(--red); color: var(--cream); transform: rotate(-2deg);
+  background: var(--red); color: var(--ink); transform: rotate(-2deg);
 }
 .spot-copy h2 { color: var(--ink); text-shadow: 3px 3px 0 var(--teal); font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
 .spot-copy .prose { margin: 1rem 0 1.6rem; }
@@ -222,14 +223,14 @@ a.stub:hover .go { transform: translateX(4px); }
 .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 .btn {
   display: inline-block;
-  font: 400 1rem var(--f-action); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  font: 700 1rem var(--f-action); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
   color: var(--cream); border: 2px solid var(--teal); padding: .6rem 1.1rem;
 }
 .btn:hover { background: var(--teal); color: var(--ink); }
 .btn.primary { background: var(--mustard); color: var(--ink); border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
 .btn.primary:hover { background: var(--teal-hot); }
 
-footer { padding: 28px var(--pad) 40px; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(46,196,182,.25); }
+footer { padding: 28px var(--pad) 40px; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(0,232,213,.25); }
 footer a { color: inherit; }
 
 @media (max-width: 760px) {
@@ -253,5 +254,8 @@ footer a { color: inherit; }
 /* ---------- temporary work-in-progress placeholder ---------- */
 .wip-page { min-height: 100vh; display: flex; flex-direction: column; }
 .wip { flex: 1; display: grid; place-content: center; text-align: center; padding: 4rem var(--pad); }
-.wip h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; }
+.wip h1 { margin: 0; font-family: var(--f-pixel); font-weight: 700; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; }
 .wip p { margin: 1rem auto 0; font-family: var(--f-signal); font-size: 24px; color: var(--muted); }
+
+/* soft film grain over the black: grey noise, screened on so it lifts the black just slightly */
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); mix-blend-mode: screen; opacity: 0.07; }
