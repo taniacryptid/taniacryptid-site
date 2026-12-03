@@ -119,7 +119,7 @@ export function renderCommunity(c: Community) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Community · taniacryptid</title>
 <meta name="description" content="${esc(c.tagline || "Community programs run by taniacryptid.")}">
-<meta name="theme-color" content="#04161a">
+<meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="/css/fonts.css">
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/community.css">

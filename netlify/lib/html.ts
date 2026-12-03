@@ -11,15 +11,16 @@ export const fmtDate = (d: Date | string | null) =>
 export const coverUrl = (cover: string, size: "card" | "cover") =>
   cover.includes("/") ? cover : `/img/${size}/${encodeURIComponent(cover)}`;
 
-const catLink = (c: string) => `<a class="cat" href="/category/${encodeURIComponent(c)}">${esc(c)}</a>`;
+export const catLink = (c: string) => `<a class="cat" href="/category/${encodeURIComponent(c)}">${esc(c)}</a>`;
 
-// One row in a post list: date and categories, title, then the excerpt
+// One row in a post list: date, title, excerpt, then its tags in a quiet row underneath
 export function card(p: Post) {
   const href = `/posts/${encodeURIComponent(p.slug)}`;
   return `<li>
-  <p class="meta"><span class="date">${p.status === "published" ? fmtDate(p.publishedAt) : "Draft"}</span>${p.categories.length ? `<span class="cats">${p.categories.map(catLink).join("")}</span>` : ""}</p>
+  <p class="date">${p.status === "published" ? fmtDate(p.publishedAt) : "Draft"}</p>
   <h3><a href="${href}">${esc(p.title)}</a></h3>
   ${p.excerpt ? `<p class="excerpt">${esc(p.excerpt)}</p>` : ""}
+  ${p.categories.length ? `<p class="cats">${p.categories.map(catLink).join("")}</p>` : ""}
 </li>`;
 }
 
@@ -50,7 +51,7 @@ const SPECULATION = `<script type="speculationrules">{"prerender":[{"urls":["/",
 
 // The Latin files of the fonts every inner page shows first, fetched before the CSS asks for them
 // so text renders in its real face instead of swapping in after a fallback.
-const FONT_PRELOADS = ["instrument-sans-oedPibnr0SZe1Q", "pixelify-sans-v1TxGDR9Jn0Eiw", "vt323-p0ihIEF2isfFJU", "shrikhand-fR7T7bMJwrA4KR"]
+const FONT_PRELOADS = ["inter-400", "archivo-700", "jetbrains-mono-400", "pixelify-sans-v1TxGDR9Jn0Eiw"]
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
   .join("\n");
 
@@ -73,7 +74,7 @@ export function page({ title, description, body, admin, current, head = "", foot
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 ${noindex ? `<meta name="robots" content="noindex">` : ""}
-<meta name="theme-color" content="#0a0d2c">
+<meta name="theme-color" content="#000000">
 ${FONT_PRELOADS}
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">

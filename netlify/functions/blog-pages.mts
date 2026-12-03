@@ -1,7 +1,7 @@
 import type { Config, Context } from "@netlify/functions";
 import { getAdmin } from "../lib/auth.js";
 import { cdnHeaders } from "../lib/cache.js";
-import { card, coverUrl, emptyState, esc, fmtDate, page, renderBody } from "../lib/html.js";
+import { card, catLink, coverUrl, emptyState, esc, fmtDate, page, renderBody } from "../lib/html.js";
 import { getBySlug, listPublished } from "../lib/posts.js";
 
 const html = (body: string, status = 200, cache = true) =>
@@ -21,7 +21,7 @@ async function blogIndex(category?: string) {
   const all = category ? await listPublished() : list;
   const cats = [...new Set(all.flatMap((p) => p.categories))].sort((a, b) => a.localeCompare(b));
   const chips = cats.length
-    ? `<nav class="filters" aria-label="Categories"><a href="/blog"${category ? "" : ' aria-current="page"'}>All</a>${cats
+    ? `<nav class="filters" aria-label="Filter by tag"><span class="label">Tags</span><a href="/blog"${category ? "" : ' aria-current="page"'}>All</a>${cats
         .map((c) => `<a href="/category/${encodeURIComponent(c)}"${c === category ? ' aria-current="page"' : ""}>${esc(c)}</a>`)
         .join("")}</nav>`
     : "";
@@ -61,9 +61,8 @@ export default async (req: Request, context: Context) => {
   const body = `<article class="post">
   <a class="back" href="/blog">← All posts</a>
   ${isDraft ? `<p class="draft-flag">Draft preview — only admins can see this. <a href="/admin#edit=${post.id}">Edit</a></p>` : ""}
-  ${post.categories.length ? `<p class="cats">${post.categories.map((c) => `<a class="cat" href="/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</p>` : ""}
   <h1>${esc(post.title)}</h1>
-  <p class="date">${isDraft ? "Not published yet" : fmtDate(post.publishedAt)}</p>
+  <p class="meta"><span class="date">${isDraft ? "Not published yet" : fmtDate(post.publishedAt)}</span>${post.categories.length ? `<span class="cats">${post.categories.map(catLink).join("")}</span>` : ""}</p>
   ${post.coverImage ? `<img class="cover" src="${coverUrl(post.coverImage, "cover")}" alt="">` : ""}
   <div class="prose">${renderBody(post.body)}</div>
 </article>`;
