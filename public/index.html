@@ -10,7 +10,7 @@
 <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/pixelify-sans-v1TxGDR9Jn0Eiw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
-<script type="speculationrules">{"prerender":[{"urls":["/","/about","/blog","/community","/work","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"urls":["/","/my-story","/projects","/blog","/takes","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
@@ -18,8 +18,8 @@
   <div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ticker" aria-hidden="true">
     <div class="track">
-      <span>Now playing: taniacryptid</span><span><b>✦</b> community builder and story enjoyer</span><span><b>✦</b> flip through the channels</span><span><b>✦</b> tonight: the late, late creature feature</span><span><b>✦</b> please stand by</span>
-      <span>Now playing: taniacryptid</span><span><b>✦</b> community builder and story enjoyer</span><span><b>✦</b> flip through the channels</span><span><b>✦</b> tonight: the late, late creature feature</span><span><b>✦</b> please stand by</span>
+      <span>Now playing: taniacryptid</span><span><b>✦</b> tonight: the late, late creature feature</span><span><b>✦</b> please stand by</span>
+      <span>Now playing: taniacryptid</span><span><b>✦</b> tonight: the late, late creature feature</span><span><b>✦</b> please stand by</span>
     </div>
   </div>
 
@@ -33,13 +33,12 @@
           <p class="tag">Community builder, shrimp momma, storyteller nerd.</p>
           <nav aria-label="Main">
             <ul class="guide">
-            <li><a href="/about" style="--cc: var(--mustard)" data-name="about" data-prog="2"><span class="ch">01</span><span class="nm">about</span><span class="ds">who I am</span></a></li>
-            <li><a href="/blog" style="--cc: var(--red)" data-name="blog" data-prog="1"><span class="ch">02</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
-            <li><a href="/community" style="--cc: var(--teal)" data-name="community" data-prog="3"><span class="ch">03</span><span class="nm">community</span><span class="ds">programs I run</span></a></li>
-            <li><a href="/work" style="--cc: var(--pink)" data-name="work" data-prog="4"><span class="ch">04</span><span class="nm">work</span><span class="ds">apps and streams</span></a></li>
+            <li><a href="/my-story" style="--cc: var(--mustard)" data-name="my story" data-prog="2"><span class="ch">01</span><span class="nm">my story</span><span class="ds">who I am</span></a></li>
+            <li><a href="/projects" style="--cc: var(--teal)" data-name="projects" data-prog="3"><span class="ch">02</span><span class="nm">projects</span><span class="ds">apps, streams and other works</span></a></li>
+            <li><a href="/blog" style="--cc: var(--red)" data-name="blog" data-prog="1"><span class="ch">03</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
+            <li><a href="/takes" style="--cc: #4dff5e" data-name="monster takes" data-prog="0"><span class="ch">04</span><span class="nm">monster takes</span><span class="ds">takes on Godzilla and more</span></a></li>
             </ul>
           </nav>
-          <p class="hint">Hover a channel, click Buddy, or press <kbd>↑</kbd> <kbd>↓</kbd> to flip. Double-click Buddy for a surprise.</p>
         </div>
 
       </div>
@@ -55,8 +54,6 @@
       <canvas id="tv" aria-hidden="true" title="Click to tune in. Double-click for a surprise."></canvas>
       <div class="osd" id="osd" aria-hidden="true"><b>CH --</b><span>test card</span></div>
       <div class="flash" id="flash" aria-hidden="true"></div>
-      <button type="button" id="next-channel">Next channel <span aria-hidden="true">→</span></button>
-      <span class="sr-only" id="channel-announcement" role="status"></span>
     </section>
 
     <!-- Homepage-only sections go here, below the hero. Copy this pattern:
@@ -76,7 +73,6 @@
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/login' + location.hash);
 
 </script>
-  <noscript><style>#next-channel { display: none; }</style></noscript>
 
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -599,8 +595,6 @@ void main() {
   const flash = document.getElementById('flash');
   const guide = document.querySelector('.guide');
   const links = [...guide.querySelectorAll('a')];
-  const nextChannel = document.getElementById('next-channel');
-  const announcement = document.getElementById('channel-announcement');
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const PX = 3;                                 // each rendered pixel = 3 CSS pixels
@@ -645,11 +639,7 @@ void main() {
     a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { touch(); setChannel(i + 1); } });
     a.addEventListener('focus', () => { touch(); setChannel(i + 1); });
   });
-  nextChannel.addEventListener('click', () => {
-    touch();
-    setChannel(ch % CHANNELS + 1);
-    announcement.textContent = `Channel ${ch}: ${NAMES[ch]}`;
-  });
+
   guide.addEventListener('keydown', e => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const index = links.indexOf(document.activeElement);
