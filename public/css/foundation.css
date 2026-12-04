@@ -1,0 +1,14 @@
+/* Shared palette and type: black screen, neon test-card colors */
+:root {
+  --paper: #fff6e5;
+  --night: #04050b;
+  --red: #ff2b3a;
+  --mustard: #ffd400;
+  --teal: #00e8d5;
+  --pink: #ff3ccf;
+  --sky: #35c6ff;
+  --f-pixel: "Pixelify Sans", "Site Mono", monospace;
+  --f-title: "Archivo", system-ui, sans-serif;
+  --f-body: "Instrument Sans", system-ui, sans-serif;
+  --f-mono: "Site Mono", ui-monospace, monospace;
+}

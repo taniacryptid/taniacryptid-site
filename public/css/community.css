@@ -1,6 +1,5 @@
-/* Kaiju-poster page: channel 03 of the homepage TV, tuned in.
-   Shares the site's masthead, footer and core fonts (Pixelify Sans titles, JetBrains Mono, Inter);
-   Archivo does the poster labels. */
+@import url("/css/foundation.css");
+
 :root {
   color-scheme: dark;
   --night: #000;
@@ -15,10 +14,8 @@
   --ink: #000;
   --muted: #9cc9c2;
   --f-display: "Libre Franklin", "Arial Black", sans-serif;
-  --f-pixel: "Pixelify Sans", "Site Mono", monospace;   /* titles */
   --f-action: "Archivo", "Arial Narrow", sans-serif;
-  --f-signal: "Site Mono", "Courier New", monospace;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-signal: var(--f-mono);
   --pad: clamp(1rem, 5vw, 4rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,7 +39,8 @@ p { max-width: 68ch; }
 .masthead nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--f-pixel); font-weight: 600; font-size: 19px; letter-spacing: 0.02em; }
 .masthead nav a { color: var(--muted); text-decoration: none; }
 .masthead nav a:hover { color: var(--cream); }
-.masthead nav a[aria-current] { color: var(--teal); text-shadow: 2px 2px 0 #000; }
+.masthead nav a[aria-current] { color: var(--teal); text-shadow: 2px 2px 0 #000, 0 0 14px rgba(0, 232, 213, .45); }
+.masthead nav a[aria-current]::before { content: "▸ "; }
 
 /* ---------- hero: the one-sheet poster ---------- */
 .poster {

@@ -51,7 +51,7 @@ const SPECULATION = `<script type="speculationrules">{"prerender":[{"urls":["/",
 
 // The Latin files of the fonts every inner page shows first, fetched before the CSS asks for them
 // so text renders in its real face instead of swapping in after a fallback.
-const FONT_PRELOADS = ["inter-400", "archivo-700", "jetbrains-mono-400", "pixelify-sans-v1TxGDR9Jn0Eiw"]
+const FONT_PRELOADS = ["instrument-sans-oedPibnr0SZe1Q", "archivo-700", "jetbrains-mono-400", "pixelify-sans-v1TxGDR9Jn0Eiw"]
   .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`)
   .join("\n");
 
@@ -74,7 +74,7 @@ export function page({ title, description, body, admin, current, head = "", foot
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 ${noindex ? `<meta name="robots" content="noindex">` : ""}
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#04050b">
 ${FONT_PRELOADS}
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/site.css">
