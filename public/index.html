@@ -5,252 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>taniacryptid</title>
 <meta name="description" content="taniacryptid — community builder and shrimpkeeper.">
-<meta name="theme-color" content="#000000">
-<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#04050b">
+<link rel="preload" href="/fonts/instrument-sans-oedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/pixelify-sans-v1TxGDR9Jn0Eiw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="preload" href="/api/posts?limit=4" as="fetch" crossorigin>
 <script type="speculationrules">{"prerender":[{"urls":["/","/about","/blog","/community","/work","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #000;
-    --bg2: #0c1022;
-    --ink: #fff6e5;
-    --muted: #b4bcd6;
-    --red: #ff2b3a;
-    --mustard: #ffd400;
-    --teal: #00e8d5;
-    --pink: #ff3ccf;
-    --sky: #35c6ff;
-    --outline: #000;
-    --c: #ff2b3a;            /* the channel that’s on air; set from JS */
-    --grain: 0.08;
-  }
-
-  /* crossfade into the other pages instead of cutting to a blank screen */
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  }
-
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Inter", system-ui, sans-serif;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  /* ---------- ticker: a quiet strip; only the stars take the channel’s color ---------- */
-  .ticker {
-    height: 26px; overflow: hidden;
-    display: flex; align-items: center;
-    background: transparent; color: var(--muted);
-    border-bottom: 1px solid rgba(180, 188, 214, 0.16);
-    font-family: "Site Mono", monospace; font-size: 17px; white-space: nowrap;
-    opacity: 0.8;
-    padding-top: env(safe-area-inset-top, 0px);
-    box-sizing: content-box;
-  }
-  .track { display: flex; animation: tick 110s linear infinite; }
-  .track span { padding-right: 3em; }
-  .track b { font-weight: 400; color: var(--c); transition: color 0.3s; }
-  @keyframes tick { to { transform: translateX(-50%); } }
-
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    background: none;
-    min-height: max(640px, calc(100svh - 26px));
-    display: grid;
-    grid-template-columns: minmax(0, 540px) 1fr;
-    align-items: center;
-    padding: 7vh 6vw 10vh;
-    overflow: hidden;
-  }
-  #tv {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    image-rendering: pixelated;
-    cursor: pointer;
-    /* the scene lives on the right; fade it out behind the text */
-    -webkit-mask-image: linear-gradient(to right, transparent 18%, #000 52%);
-    mask-image: linear-gradient(to right, transparent 18%, #000 52%);
-  }
-  .nogl #tv { display: none; }
-  .copy { position: relative; z-index: 2; }
-
-  .onair {
-    display: inline-flex; align-items: center; gap: 10px; margin: 0;
-    font-family: "Site Mono", monospace; font-size: 24px; color: var(--c);
-  }
-  .kana {
-    margin-left: 6px; padding-left: 14px; border-left: 2px solid rgba(180, 188, 214, 0.3);
-    font-family: "Dela Gothic One", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; font-size: 19px;
-    color: var(--ink); text-shadow: 2px 2px 0 var(--outline);
-  }
-  .live { width: 11px; height: 11px; border-radius: 50%; background: var(--c); animation: live 1.4s steps(1) infinite; }
-  @keyframes live { 50% { opacity: 0.25; } }
-  h1 {
-    margin: 0.12em 0 0.18em;
-    font-family: "Pixelify Sans", "Site Mono", monospace; font-weight: 700;
-    font-size: clamp(44px, 6.6vw, 92px); line-height: 0.95;
-    /* arcade title: the channel color with a black drop and a deeper shade of the color under it */
-    color: var(--c); text-shadow: 4px 4px 0 #000, 8px 8px 0 color-mix(in srgb, var(--c) 38%, #000), 0 0 36px color-mix(in srgb, var(--c) 40%, transparent);
-  }
-  .tag { margin: 0 0 28px; max-width: 30ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; color: var(--muted); }
-
-  .guide { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-items: start; }
-  .guide a {
-    display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center;
-    padding: 10px 16px 10px 12px; border-radius: 14px;
-    color: var(--ink); text-decoration: none;
-    transition: background-color 0.15s, color 0.15s;
-  }
-  .ch {
-    grid-row: span 2;
-    padding: 6px 8px 3px; border-radius: 7px;
-    font-family: "Site Mono", monospace; font-size: 26px; line-height: 1;
-    background: var(--cc); color: var(--outline);
-  }
-  .nm { font-family: "Pixelify Sans", "Site Mono", monospace; font-weight: 600; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.1; letter-spacing: 0.02em; }
-  .ds { font-size: 14px; color: var(--muted); }
-  .guide a.cur { background: var(--cc); color: var(--outline); }
-  .guide a.cur .ds { color: var(--outline); }
-  .guide a.cur .ch { background: var(--outline); color: var(--cc); }
-  .guide a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .hint { margin: 18px 0 0 14px; font-size: 14px; color: var(--muted); }
-  .hint kbd {
-    font-family: "Site Mono", monospace; font-size: 17px;
-    padding: 0 6px; border-radius: 4px; border: 1.5px solid var(--muted);
-  }
-
-  /* on-screen display, like a real set */
-  .osd {
-    position: absolute; z-index: 3; top: 26px; right: 4vw;
-    font-family: "Site Mono", monospace; text-align: right; line-height: 0.9;
-    color: #4dff5e; text-shadow: 0 0 10px rgba(77, 255, 94, 0.55), 2px 2px 0 rgba(0, 0, 0, 0.35);
-    opacity: 0; transition: opacity 0.2s steps(2);
-    pointer-events: none;
-  }
-  .osd.show { opacity: 1; }
-  .osd b { display: block; font-weight: 400; font-size: clamp(44px, 5vw, 64px); }
-  .osd span { font-size: 24px; }
-
-  /* quick static burst across the hero on every channel change */
-  .flash {
-    position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    mix-blend-mode: overlay;
-  }
-  .flash.go { animation: flash 0.28s steps(3); }
-  @keyframes flash { 0% { opacity: 0.9; transform: translateY(0); } 50% { opacity: 0.6; transform: translateY(-14px); } 100% { opacity: 0; } }
-
-  /* ---------- blog + footer ---------- */
-  .blog { max-width: 1100px; margin: 0 auto; padding: 72px 6vw 56px; }
-  .blog h2 { margin: 0 0 22px; font-family: "Pixelify Sans", "Site Mono", monospace; font-weight: 700; color: var(--red); text-shadow: 3px 3px 0 #000, 6px 6px 0 #5e0f16; font-size: clamp(32px, 4vw, 44px); }
-  .empty {
-    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
-    padding: 26px 28px; border: 2px dashed var(--muted); border-radius: 18px;
-  }
-  .bars { display: flex; height: 54px; width: 108px; border-radius: 8px; overflow: hidden; border: 3px solid var(--outline); flex: none; }
-  .bars i { flex: 1; }
-  .empty p { margin: 0; font-size: 18px; line-height: 1.5; }
-  .empty .osdline { font-family: "Site Mono", monospace; font-size: 22px; color: var(--red); }
-  .blog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 22px; }
-  .blog-head h2 { margin: 0; }
-  .all { font-weight: 700; color: var(--mustard); text-decoration: none; }
-  .all:hover { text-decoration: underline; }
-  /* latest posts: the newest one featured large, the next few in a compact column beside it */
-  .latest { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 26px; align-items: stretch; }
-  .latest.solo { grid-template-columns: minmax(0, 1fr); }
-  .card {
-    position: relative; display: flex; flex-direction: column;
-    background: #0a0d1c; border: 3px solid var(--outline); border-radius: 18px; overflow: hidden;
-    box-shadow: 6px 6px 0 var(--outline);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--red); }
-  /* covers always show the whole image: it's fitted inside the frame, and a soft blurred copy fills any space around it */
-  .card-cover { position: relative; display: grid; place-items: center; background: var(--bg2); border-bottom: 3px solid var(--outline); overflow: hidden; }
-  .card-cover::before { content: ""; position: absolute; inset: -20px; background: var(--img) center / cover; filter: blur(18px) brightness(0.55); }
-  .card-cover img { position: relative; display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-  .feature .card-cover img { max-height: 440px; }
-  .side .card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 24px 22px; }
-  .feature h3 { font-size: clamp(24px, 2.6vw, 32px); }
-  .latest.solo .feature { flex-direction: row; }
-  .latest.solo .feature .card-cover { flex: 0 0 48%; border-bottom: 0; border-right: 3px solid var(--outline); }
-  .latest.solo .feature .card-body { padding: 28px 32px; justify-content: center; }
-  .side { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
-  .side .card { flex-direction: row; align-items: stretch; flex: 1; border-radius: 14px; box-shadow: 4px 4px 0 var(--outline); }
-  .side .card:hover { box-shadow: 6px 6px 0 var(--red); }
-  .side .card-cover { flex: 0 0 34%; min-height: 100px; border-bottom: 0; border-right: 3px solid var(--outline); }
-  .side .card-body { padding: 14px 18px 16px; justify-content: center; }
-  .side h3 { font-size: 19px; }
-  .side .excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; margin-top: 6px; }
-  .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 8px; }
-  .date { font-family: "Site Mono", monospace; font-size: 19px; color: var(--muted); }
-  .cats { display: contents; }
-  .cat { position: relative; z-index: 1; padding: 0 8px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--teal) 55%, transparent); color: var(--teal); font-family: "Site Mono", monospace; font-size: 16px; line-height: 1.35; text-decoration: none; text-transform: lowercase; }
-  .cat:hover { color: var(--ink); border-color: var(--ink); }
-  .card h3 { margin: 0; font-family: "Pixelify Sans", "Site Mono", monospace; font-weight: 600; font-size: 22px; line-height: 1.2; }
-  .card h3 a { color: var(--ink); text-decoration: none; }
-  /* the whole card is clickable; tags stay clickable on top */
-  .card h3 a::after { content: ""; position: absolute; inset: 0; }
-  .card:hover h3 a { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
-  .excerpt { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
-  .more { margin-top: auto; padding-top: 16px; font-weight: 700; color: var(--mustard); }
-
-  /* placeholder shown while posts load, so the section never looks empty */
-  .skel .card-cover, .skel i { background: linear-gradient(90deg, #121833 0 40%, #1f2a55 50%, #121833 60% 100%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
-  .skel .feature .card-cover { aspect-ratio: 16 / 9; }
-  .skel i { display: block; height: 14px; border-radius: 6px; margin-top: 10px; }
-  .skel i.t { height: 24px; width: 80%; margin-top: 4px; }
-  .skel i.s { width: 40%; }
-  .skel .card:hover { transform: none; box-shadow: 6px 6px 0 var(--outline); }
-  .skel .side .card:hover { box-shadow: 4px 4px 0 var(--outline); }
-  @keyframes shimmer { to { background-position: -150% 0; } }
-
-  @media (max-width: 859px) {
-    .latest { grid-template-columns: minmax(0, 1fr); }
-    .latest.solo .feature { flex-direction: column; }
-    .latest.solo .feature .card-cover { flex: none; border-right: 0; border-bottom: 3px solid var(--outline); }
-    .latest.solo .feature .card-body { padding: 20px 24px 22px; }
-  }
-  @media (max-width: 480px) {
-    .side .card-cover { flex-basis: 30%; min-height: 84px; }
-    .side .excerpt { display: none; }
-  }
-  footer { padding: 28px 6vw 40px; font-size: 14px; color: var(--muted); max-width: 1100px; margin: 0 auto; }
-  footer a { color: var(--muted); }
-
-  .grain {
-    position: fixed; inset: 0; z-index: 10; pointer-events: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    /* soft grey film grain, screened onto the black so it reads as texture rather than noise */
-    mix-blend-mode: screen; opacity: var(--grain);
-  }
-
-  @media (max-width: 859px) {
-    .hero { display: block; padding: 40px 22px 420px; }
-    #tv { -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000 62%); mask-image: linear-gradient(to bottom, transparent 40%, #000 62%); }
-    .osd { top: auto; bottom: 360px; right: 22px; }
-    .hint { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .track, .live { animation: none; }
-    .card { transition: none; }
-    .skel .card-cover, .skel i { animation: none; }
-    .flash.go { animation: none; }
-  }
-</style>
+<link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ticker" aria-hidden="true">
     <div class="track">
       <span>Now playing: taniacryptid</span><span><b>✦</b> community builder and story enjoyer</span><span><b>✦</b> flip through the channels</span><span><b>✦</b> tonight: the late, late creature feature</span><span><b>✦</b> please stand by</span>
@@ -258,39 +24,53 @@
     </div>
   </div>
 
-  <header class="hero" id="hero">
-    <canvas id="tv" aria-hidden="true"></canvas>
-    <div class="osd" id="osd" aria-hidden="true"><b>CH --</b><span>test card</span></div>
-    <div class="flash" id="flash"></div>
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="intro-title">
+      <canvas class="dither" id="dither" aria-hidden="true"></canvas>
+      <div class="hero-in shell">
+        <div class="copy">
+          <p class="eyebrow onair"><span class="live"></span> tania's Personal internet space</p>
+          <h1 id="intro-title">taniacryptid<span>.</span></h1>
+          <p class="tag">Community builder, shrimp momma, storyteller nerd.</p>
+          <nav aria-label="Main">
+            <ul class="guide">
+            <li><a href="/about" style="--cc: var(--mustard)" data-name="about" data-prog="2"><span class="ch">01</span><span class="nm">about</span><span class="ds">who I am</span></a></li>
+            <li><a href="/blog" style="--cc: var(--red)" data-name="blog" data-prog="1"><span class="ch">02</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
+            <li><a href="/community" style="--cc: var(--teal)" data-name="community" data-prog="3"><span class="ch">03</span><span class="nm">community</span><span class="ds">programs I run</span></a></li>
+            <li><a href="/work" style="--cc: var(--pink)" data-name="work" data-prog="4"><span class="ch">04</span><span class="nm">work</span><span class="ds">apps and streams</span></a></li>
+            </ul>
+          </nav>
+          <p class="hint">Hover a channel, click Buddy, or press <kbd>↑</kbd> <kbd>↓</kbd> to flip. Double-click Buddy for a surprise.</p>
+        </div>
 
-    <div class="copy">
-      <p class="onair"><span class="live"></span>Now playing<span class="kana" aria-hidden="true">タニア</span></p>
-      <h1>taniacryptid</h1>
-      <p class="tag">community builder and shrimpkeeper</p>
-      <nav aria-label="Main">
-        <ul class="guide">
-          <li><a href="/about" style="--cc: var(--mustard)" data-name="about" data-prog="2"><span class="ch">01</span><span class="nm">about</span><span class="ds">who I am</span></a></li>
-          <li><a href="/blog" style="--cc: var(--red)" data-name="blog" data-prog="1"><span class="ch">02</span><span class="nm">blog</span><span class="ds">posts and notes</span></a></li>
-          <li><a href="/community" style="--cc: var(--teal)" data-name="community" data-prog="3"><span class="ch">03</span><span class="nm">community</span><span class="ds">programs I run</span></a></li>
-          <li><a href="/work" style="--cc: var(--pink)" data-name="work" data-prog="4"><span class="ch">04</span><span class="nm">work</span><span class="ds">apps and streams</span></a></li>
-        </ul>
-      </nav>
-      <p class="hint">Hover a channel, click Buddy, or press <kbd>↑</kbd> <kbd>↓</kbd> to flip. Double-click Buddy for a surprise.</p>
-    </div>
-  </header>
+      </div>
 
-  <main>
-    <section class="blog" aria-labelledby="blog-h">
-      <div class="blog-head">
-        <h2 id="blog-h">From the blog</h2>
-        <a class="all" href="/blog" id="all-posts" hidden>All posts →</a>
+      <svg class="fallback" viewBox="0 0 320 230" fill="none" aria-hidden="true">
+        <path d="M155 70 127 35m44 35 32-42" stroke="#7d86a8" stroke-width="5" stroke-linecap="round"/>
+        <path d="M107 174v16h21v-16m65 0v16h21v-16" fill="#7d86a8"/>
+        <rect x="83" y="65" width="154" height="115" rx="18" fill="#232a44" stroke="#7d86a8" stroke-width="3"/>
+        <rect x="98" y="80" width="101" height="79" rx="12" fill="#04050b"/>
+        <path d="M114 104h14v26h-14z" fill="#ffd400"/><path d="M128 104h14v26h-14z" fill="#00e8d5"/><path d="M142 104h14v26h-14z" fill="#ff3ccf"/><path d="M156 104h14v26h-14z" fill="#ff2b3a"/><path d="M170 104h14v26h-14z" fill="#35c6ff"/>
+        <circle cx="218" cy="104" r="6" fill="#ffd400"/><circle cx="218" cy="127" r="6" fill="#7d86a8"/>
+      </svg>
+      <canvas id="tv" aria-hidden="true" title="Click to tune in. Double-click for a surprise."></canvas>
+      <div class="osd" id="osd" aria-hidden="true"><b>CH --</b><span>test card</span></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <button type="button" id="next-channel">Next channel <span aria-hidden="true">→</span></button>
+      <span class="sr-only" id="channel-announcement" role="status"></span>
+    </section>
+
+    <section class="blog shell" id="latest-notes" aria-labelledby="blog-h">
+      <div class="section-head">
+        <h2 id="blog-h"><span class="eyebrow">posts and notes</span>From the blog</h2>
+        <a class="all" href="/blog">All posts <span aria-hidden="true">↗</span></a>
       </div>
       <div class="latest skel" id="latest" aria-busy="true" aria-label="Loading posts">
         <article class="card feature"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i><i></i></div></article>
         <ul class="side" aria-hidden="true"><li class="card"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i></div></li><li class="card"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i></div></li></ul>
       </div>
       <div class="empty" id="no-posts" hidden>
-        <div class="bars" aria-hidden="true"><i style="background:#ececec"></i><i style="background:#ffd400"></i><i style="background:#00e8d5"></i><i style="background:#4dff5e"></i><i style="background:#ff3ccf"></i><i style="background:#ff2b3a"></i><i style="background:#3a4dff"></i></div>
+        <span class="test-bars" aria-hidden="true"></span>
         <div>
           <p class="osdline">CH 02 / signal pending</p>
           <p>No posts yet. The first one airs soon.</p>
@@ -299,7 +79,14 @@
     </section>
   </main>
 
-  <footer>© 2026 taniacryptid · <a href="/contact">Contact</a> · <a href="/login">Admin log in</a></footer>
+  <footer class="sign-off">
+    <div class="shell foot-row">
+      <p class="micro" aria-hidden="true"><span class="barcode"></span></p>
+      <p><a href="/contact">Say hi! ↗</a></p>
+    </div>
+    <p class="wordmark" aria-hidden="true">taniacryptid</p>
+    <div class="shell foot-row small"><span>© 2026 taniacryptid</span><a href="/login">Admin log in</a></div>
+  </footer>
 <script>
   // invite and password-reset emails link to the homepage; hand those off to the login page
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/login' + location.hash);
@@ -328,7 +115,6 @@
     const show = posts => {
       const empty = !posts.length;
       document.getElementById('no-posts').hidden = !empty;
-      document.getElementById('all-posts').hidden = empty;
       box.hidden = empty;
       if (empty) return;
       const [first, ...rest] = posts;
@@ -345,13 +131,19 @@
       })
       .catch(() => {
         if (tries > 0) return setTimeout(() => load(tries - 1), 800);
-        // couldn’t reach the blog: keep whatever is showing, or fall back to a plain link
-        if (box.classList.contains('skel')) { box.hidden = true; document.getElementById('all-posts').hidden = false; }
+        // couldn’t reach the blog: keep cached posts if available
+        if (box.classList.contains('skel')) {
+          box.hidden = true;
+          const notice = document.getElementById('no-posts');
+          notice.querySelector('.osdline').textContent = 'CH 02 / signal interrupted';
+          notice.querySelector('.osdline + p').textContent = 'The latest posts couldn’t load. Try the blog archive.';
+          notice.hidden = false;
+        }
       });
     load();
   })();
 </script>
-  <div class="grain"></div>
+  <noscript><style>.skel, #next-channel { display: none; }</style></noscript>
 
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -863,18 +655,20 @@ void main() {
 <script>
 (() => {
   const hero = document.getElementById('hero');
-  const canvas = document.getElementById('tv');
   const osd = document.getElementById('osd');
+  const canvas = document.getElementById('tv');
   const flash = document.getElementById('flash');
   const guide = document.querySelector('.guide');
   const links = [...guide.querySelectorAll('a')];
+  const nextChannel = document.getElementById('next-channel');
+  const announcement = document.getElementById('channel-announcement');
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const scheme = matchMedia('(prefers-color-scheme: dark)');
   const PX = 3;                                 // each rendered pixel = 3 CSS pixels
 
   /* ---------- channel state (works even without WebGL) ---------- */
-  let ch = 0, switchT = 0, t = 0, userTouched = false, nextSurf = 3, osdTimer = 0;
+  let ch = 0, switchT = 0, t = 0, userTouched = false, nextSurf = 3, kick = 0, osdTimer = 0;
+  const hop = { y: 0, v: 0 };
   const NAMES = ['test card', ...links.map(a => a.dataset.name)];
   const CHANNELS = links.length;
   // which shader program each channel plays (0 is the test card), so the guide can be reordered
@@ -903,21 +697,27 @@ void main() {
     osd.classList.add('show');
     clearTimeout(osdTimer);
     osdTimer = setTimeout(() => osd.classList.remove('show'), 1800);
+    document.dispatchEvent(new CustomEvent('channel', { detail: { color: n > 0 ? cssVar(links[n - 1], '--cc') : '' } }));
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
   }
   const touch = () => { userTouched = true; };
 
   links.forEach((a, i) => {
-    a.addEventListener('pointerenter', () => { touch(); setChannel(i + 1); });
+    a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { touch(); setChannel(i + 1); } });
     a.addEventListener('focus', () => { touch(); setChannel(i + 1); });
   });
-  addEventListener('keydown', e => {
+  nextChannel.addEventListener('click', () => {
+    touch();
+    setChannel(ch % CHANNELS + 1);
+    announcement.textContent = `Channel ${ch}: ${NAMES[ch]}`;
+  });
+  guide.addEventListener('keydown', e => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+    const index = links.indexOf(document.activeElement);
+    if (index === -1) return;
     e.preventDefault();
-    const cur = Math.max(1, ch);
-    const n = e.key === 'ArrowDown' ? (ch === 0 ? 1 : cur % CHANNELS + 1) : ((cur + CHANNELS - 2) % CHANNELS) + 1;
-    links[n - 1].focus();
+    const direction = e.key === 'ArrowDown' ? 1 : -1;
+    links[(index + CHANNELS + direction) % CHANNELS].focus();
   });
 
   /* ---------- WebGL ---------- */
@@ -1001,6 +801,7 @@ void main() {
     cw = Math.ceil(w / PX); chh = Math.ceil(h / PX);
     canvas.width = cw; canvas.height = chh;
     gl.viewport(0, 0, cw, chh);
+    // the scene fills the hero; Buddy stands on the right, or below the text on narrow screens
     if (w >= 860) {
       scale = Math.min(chh * 0.62 / 0.95, cw * 0.4 / 1.05);
       center = [cw * 0.72, chh * 0.58];
@@ -1012,8 +813,7 @@ void main() {
 
   // springs for the set’s turn (toward the cursor) and its little hop on each flip
   const rot = { x: 0, y: 0, vx: 0, vy: 0 };
-  const hop = { y: 0, v: 0 };
-  let kick = 0, roarUntil = -1, clickTimer = 0, mouse = null, last = performance.now();
+  let roarUntil = -1, clickTimer = 0, mouse = null, last = performance.now();
   addEventListener('pointermove', e => { mouse = { x: e.clientX, y: e.clientY }; });
 
   const onBuddy = e => {
@@ -1086,10 +886,61 @@ void main() {
 
   new ResizeObserver(layout).observe(hero);
   new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(hero);
-  scheme.addEventListener('change', readPalette);
   readPalette();
   layout();
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Dither waves behind the hero: slow sine swells drawn as ordered (Bayer) dither in the on-air color
+(() => {
+  const cv = document.getElementById('dither');
+  const hero = cv.parentElement;
+  const x = cv.getContext('2d');
+  if (!x) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const CELL = 4;
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
+  const rgb = c => { c = c.trim().replace('#', ''); if (c.length === 3) c = [...c].map(k => k + k).join(''); const n = parseInt(c, 16); return isNaN(n) ? [255, 43, 58] : [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  let col = rgb(getComputedStyle(document.documentElement).getPropertyValue('--red'));
+  let from = col, mixT = 1;
+  document.addEventListener('channel', e => { if (e.detail.color) { from = cur(); col = rgb(e.detail.color); mixT = 0; } });
+  const cur = () => from.map((v, i) => v + (col[i] - v) * Math.min(1, mixT));
+  let w = 0, h = 0, img, visible = true, t = 0, last = 0;
+  const size = () => {
+    w = Math.max(1, Math.ceil(hero.clientWidth / CELL)); h = Math.max(1, Math.ceil(hero.clientHeight / CELL));
+    cv.width = w; cv.height = h; img = x.createImageData(w, h);
+    if (reduce.matches) draw();
+  };
+  function draw() {
+    const d = img.data, c = cur(), dim = [c[0] * .35, c[1] * .35, c[2] * .35];
+    for (let j = 0; j < h; j++) {
+      const fy = j / h;
+      for (let i = 0; i < w; i++) {
+        const fx = i / w;
+        let v = Math.sin(fx * 7 + t * .6 + Math.sin(fy * 3 + t * .3) * 1.6) * .5
+              + Math.sin(fx * 3.1 - t * .4 + fy * 5) * .35
+              + Math.sin((fx + fy) * 11 + t * .9) * .15;
+        v = (v * .5 + .5) * Math.pow(fy, 1.6) * 1.25 * (1 - Math.abs(fx - .5) * .5);
+        const th = B[(i & 3) + ((j & 3) << 2)], k = (j * w + i) * 4;
+        if (v > th) { const hot = v > th + .35 ? c : dim; d[k] = hot[0]; d[k + 1] = hot[1]; d[k + 2] = hot[2]; d[k + 3] = 255; }
+        else d[k + 3] = 0;
+      }
+    }
+    x.putImageData(img, 0, 0);
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible || now - last < 41) return;          // about 24 frames a second is plenty for a slow swell
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const mixing = mixT < 1;
+    if (mixing) mixT += dt * 2.5;
+    if (reduce.matches) { if (mixing) draw(); return; }
+    t += dt; draw();
+  }
+  new ResizeObserver(size).observe(hero);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+  size(); draw(); requestAnimationFrame(frame);
 })();
 </script>
 </body>
