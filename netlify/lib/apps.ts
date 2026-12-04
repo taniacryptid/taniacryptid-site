@@ -10,7 +10,7 @@ export type Apps = {
 };
 
 export const defaultApps: Apps = {
-  tagline: "Other things I've made.",
+  tagline: "I love tinkering with the latest tools and sharing workflows I've learned from them. Below are some of my featured apps you can check out now.",
   intro: "",
   apps: [
     { name: "Cozy Canvas", url: "https://cozy-canvas.netlify.app/", description: "A cozy studio for drawing pixel art from your own reference photos, from 8×8 icons to 64×64 sprites, with frame-by-frame animation." },
@@ -39,14 +39,14 @@ const host = (url: string) => {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
 };
 
-// The first part of the Work page: a gallery of app cards. Each card opens with a "title card"
+// The first part of the Projects page: a gallery of app cards. Each card opens with a "title card"
 // (its number and first letter) tinted in one of the site's channel colors, cycling through them.
 const TINTS = ["var(--red)", "var(--mustard)", "var(--teal)", "var(--pink)", "var(--sky)", "var(--green)"];
 
 export function appsSection(a: Apps) {
   return `<section class="part" id="apps" aria-labelledby="apps-h">
 <header class="part-head">
-  <p class="overline">Side projects</p>
+  <p class="overline">What I've built</p>
   <h2 id="apps-h">Apps</h2>
   ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
 </header>

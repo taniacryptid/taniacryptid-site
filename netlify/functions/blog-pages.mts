@@ -26,7 +26,7 @@ async function blogIndex(category?: string) {
         .join("")}</nav>`
     : "";
   const body = `<section class="intro">
-  <p class="overline"><span class="ch">CH 02</span>${category ? "Filed under" : "Posts and notes"}</p>
+  <p class="overline"><span class="ch">CH 03</span>${category ? "Filed under" : ""}</p>
   <h1>${category ? esc(category) : "Blog"}</h1>
   ${chips}
 </section>

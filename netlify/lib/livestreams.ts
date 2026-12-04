@@ -15,8 +15,8 @@ export type Livestreams = {
 };
 
 export const defaultLivestreams: Livestreams = {
-  tagline: "Showcases, streams and the occasional 2 a.m. rerun.",
-  intro: `These days I'm on air as part of my work at **Netlify**, hosting streams and showcases that put the community's work on screen. Upcoming broadcasts and replays land in the guide below.`,
+  tagline: "",
+  intro: `These days I'm on air at **Netlify**, hosting workshops and creating content to show what's possible on the AI app platform.`,
   live: { on: false, title: "", url: "" },
   watchAt: [],
   featured: { title: "", url: "", note: "" },
@@ -126,7 +126,7 @@ export function livestreamsSection(s: Livestreams) {
 
   return `<section class="part" id="livestreams" aria-labelledby="livestreams-h">
 <header class="part-head">
-  <p class="overline">Streams and showcases</p>
+  <p class="overline">Content I've made</p>
   <h2 id="livestreams-h">Personal works</h2>
   ${s.tagline ? `<p class="tagline">${esc(s.tagline)}</p>` : ""}
   ${s.live.on ? `<a class="onair" href="${esc(s.live.url || (s.featured.url ? "#watch" : "#guide-h"))}"${ext(s.live.url)}><b>On air now</b>${s.live.title ? `<span>${esc(s.live.title)}</span>` : ""}<span>→</span></a>` : ""}

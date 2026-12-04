@@ -82,7 +82,7 @@
 <div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <header class="masthead">
   <a class="brand" href="/">taniacryptid</a>
-  <nav aria-label="Main"><a href="/about">about</a><a href="/blog">blog</a><a href="/community">community</a><a href="/work">work</a><a href="/admin">editor</a></nav>
+  <nav aria-label="Main"><a href="/my-story">my story</a><a href="/projects">projects</a><a href="/blog">blog</a><a href="/takes">monster takes</a><a href="/admin">editor</a></nav>
 </header>
 <main class="wrap">
   <p class="msg" id="msg" hidden></p>
@@ -102,32 +102,22 @@
     </div>
     <div class="panel about-card">
       <div>
-        <h3>About page</h3>
+        <h3>My story</h3>
         <p class="meta" id="about-meta">Bio, fact sheet, directives and field log</p>
       </div>
       <div class="acts">
-        <a class="btn" href="#about">Edit About</a>
-        <a class="btn alt" href="/about" target="_blank" rel="noopener">View</a>
+        <a class="btn" href="#about">Edit My story</a>
+        <a class="btn alt" href="/my-story" target="_blank" rel="noopener">View</a>
       </div>
     </div>
     <div class="panel about-card">
       <div>
-        <h3>Community page</h3>
-        <p class="meta" id="community-meta">Latest program spotlight and highlight links</p>
-      </div>
-      <div class="acts">
-        <a class="btn" href="#community">Edit Community</a>
-        <a class="btn alt" href="/community" target="_blank" rel="noopener">View</a>
-      </div>
-    </div>
-    <div class="panel about-card">
-      <div>
-        <h3>Work page</h3>
+        <h3>Projects</h3>
         <p class="meta" id="work-meta">Apps gallery and personal works</p>
       </div>
       <div class="acts">
-        <a class="btn" href="#work">Edit Work</a>
-        <a class="btn alt" href="/work" target="_blank" rel="noopener">View</a>
+        <a class="btn" href="#work">Edit</a>
+        <a class="btn alt" href="/projects" target="_blank" rel="noopener">View</a>
       </div>
     </div>
     <ul class="rows" id="rows"></ul>
@@ -202,7 +192,7 @@
     <div class="bar">
       <div>
         <a class="back" href="#" id="about-back" style="margin-bottom:8px">← All posts</a>
-        <h1>About page</h1>
+        <h1>My story</h1>
       </div>
     </div>
     <div class="grid">
@@ -266,7 +256,7 @@
         <div class="panel stack">
           <p class="status-line" id="a-status">Loading…</p>
           <button class="btn" type="submit" id="a-save">Save changes</button>
-          <a class="btn alt" href="/about" target="_blank" rel="noopener">View page ↗</a>
+          <a class="btn alt" href="/my-story" target="_blank" rel="noopener">View page ↗</a>
         </div>
         <div class="panel">
           <label>Photo</label>
@@ -380,7 +370,7 @@
     <div class="bar">
       <div>
         <a class="back" href="#" data-back style="margin-bottom:8px">← All posts</a>
-        <h1>Work page</h1>
+        <h1>Projects</h1>
       </div>
     </div>
     <div class="grid">
@@ -482,7 +472,7 @@
         <div class="panel stack">
           <p class="status-line" data-status>Loading…</p>
           <button class="btn" type="submit">Save changes</button>
-          <a class="btn alt" href="/work" target="_blank" rel="noopener">View page ↗</a>
+          <a class="btn alt" href="/projects" target="_blank" rel="noopener">View page ↗</a>
         </div>
         <button class="btn danger" type="button" data-reset>Reset to original text</button>
       </aside>
@@ -569,7 +559,7 @@ async function showList() {
   dirty = false;
   showView('list-view');
   const edited = t => t ? `Edited ${new Date(t).toLocaleString()}` : 'Showing the original text. Not edited yet.';
-  ['about', 'community'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
+  ['about'].forEach(slug => api(`/api/pages/${slug}`).then(a => {
     $(`${slug}-meta`).textContent = edited(a.updatedAt);
   }).catch(() => {}));
   Promise.all(WORK.map(slug => api(`/api/pages/${slug}`))).then(docs => {
@@ -856,7 +846,7 @@ function fillAbout(a) {
 async function openAbout() {
   showView('about-view');
   showAboutTab('write');
-  document.title = 'About page · taniacryptid';
+  document.title = 'My story · taniacryptid';
   $('a-status').textContent = 'Loading…';
   try { fillAbout(await api('/api/pages/about')); }
   catch (err) { showErr(err); }
@@ -884,16 +874,16 @@ $('about-view').addEventListener('submit', async e => {
   show('');
   try {
     fillAbout(await api('/api/pages/about', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }));
-    show('About page saved. It’s live now.', 'ok');
+    show('My story saved. It’s live now.', 'ok');
   } catch (err) { showErr(err); }
   finally { $('a-save').disabled = false; }
 });
 
 $('a-reset').addEventListener('click', async () => {
-  if (!confirm('Replace the About page with the original text? Your edits will be lost.')) return;
+  if (!confirm('Replace My story with the original text? Your edits will be lost.')) return;
   try {
     fillAbout(await api('/api/pages/about/reset', { method: 'POST' }));
-    show('About page reset to the original text.', 'ok');
+    show('My story reset to the original text.', 'ok');
   } catch (err) { showErr(err); }
 });
 
@@ -990,7 +980,7 @@ function fillWork(docs) {
 }
 async function openWork() {
   showView('work-view');
-  document.title = 'Work page · taniacryptid';
+  document.title = 'Projects · taniacryptid';
   workForm.querySelector('[data-status]').textContent = 'Loading…';
   try { fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}`)))); }
   catch (err) { showErr(err); }
@@ -1003,15 +993,15 @@ workForm.addEventListener('submit', async e => {
   show('');
   try {
     fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(readPage(slug)) }))));
-    show('Work page saved. It’s live now.', 'ok');
+    show('Projects saved. It’s live now.', 'ok');
   } catch (err) { showErr(err); }
   finally { btn.disabled = false; }
 });
 workForm.querySelector('[data-reset]').addEventListener('click', async () => {
-  if (!confirm('Replace the Work page with the original text? Your edits will be lost.')) return;
+  if (!confirm('Replace the Projects page with the original text? Your edits will be lost.')) return;
   try {
     fillWork(await Promise.all(WORK.map(slug => api(`/api/pages/${slug}/reset`, { method: 'POST' }))));
-    show('Work page reset to the original text.', 'ok');
+    show('Projects reset to the original text.', 'ok');
   } catch (err) { showErr(err); }
 });
 

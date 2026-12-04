@@ -15,25 +15,65 @@
   to = "/.netlify/images?url=/uploads/:key&w=680&fm=webp"
   status = 200
 
-# Livestreams and Apps are now parts of the Work page
+# Old URLs from earlier versions of the site
+[[redirects]]
+  from = "/about"
+  to = "/my-story"
+  status = 301
+
+[[redirects]]
+  from = "/about/"
+  to = "/my-story"
+  status = 301
+
+[[redirects]]
+  from = "/work"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/work/"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/community"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/community/"
+  to = "/projects"
+  status = 301
+
 [[redirects]]
   from = "/livestreams"
-  to = "/work#livestreams"
+  to = "/projects"
   status = 301
 
 [[redirects]]
   from = "/livestreams/"
-  to = "/work#livestreams"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/socials"
+  to = "/my-story"
+  status = 301
+
+[[redirects]]
+  from = "/socials/"
+  to = "/my-story"
   status = 301
 
 [[redirects]]
   from = "/apps"
-  to = "/work#apps"
+  to = "/projects#apps"
   status = 301
 
 [[redirects]]
   from = "/apps/"
-  to = "/work#apps"
+  to = "/projects#apps"
   status = 301
 
 [[redirects]]

@@ -17,35 +17,24 @@ export type About = {
 };
 
 export const defaultAbout: About = {
-  tagline: "Community builder and shrimpkeeper. Sent back to make the internet friendlier.",
+  tagline: "",
   photo: null,
-  heading: "Target identified",
+  heading: "My story",
   bio: `Hi, I'm Tania. Online I go by taniacryptid: part community builder, part story obsessive, part creature that comes out after dark to rewatch old movies.
 
 I build spaces where people show up for each other. I run community programs, host showcases and livestreams, and spend a lot of time making sure the people doing cool things get seen.
 
 Off the clock I'm pulled toward stories of every kind: late-night creature features, 80s action sequels, cozy games, comics and anything with a good robot in it. This site is my channel for all of it.`,
-  specs: [
-    { label: "Designation", value: "taniacryptid" },
-    { label: "Primary function", value: "Community builder" },
-    { label: "Secondary function", value: "Fan of stories" },
-    { label: "Companion unit", value: "CRT Buddy, model CH-03" },
-    { label: "Threat level", value: "Low. Extremely friendly." },
-  ],
+  specs: [],
   directives: [
-    { title: "Build the community", body: "Run programs that help people find each other, learn together and ship things they're proud of. [See the programs](/community)." },
-    { title: "Put people on screen", body: "Host livestreams and showcases so great work gets the spotlight it deserves. [Tune in](/work#livestreams)." },
+    { title: "Build the community", body: "Run programs that help people find each other, learn together and ship things they're proud of. [See my projects](/projects)." },
+    { title: "Put people on screen", body: "Host livestreams and showcases so great work gets the spotlight it deserves. [Tune in](/projects#livestreams)." },
     { title: "Collect good stories", body: "Watch, read and play widely, then write about what stuck. [Read the blog](/blog)." },
     { title: "Protect the vibes", body: "Keep every space kind, curious and a little bit weird. No exceptions." },
   ],
-  log: [
-    "Grew up on channel-surfing, rented tapes and staying up way too late for the creature feature. Still do.",
-    "Learned that the best part of any story is the people you share it with. Started building places to share them.",
-    "Built a little CRT friend named Buddy to keep watch over the homepage. Buddy has opinions.",
-    "Current status: online, caffeinated, looking for the next great story.",
-  ],
+  log: [],
   signoffTitle: "I'll be back.",
-  signoff: "Usually with a new post, a new stream or a new thing to show off. Until then, come say hello.",
+  signoff: "You can follow me on socials to keep up with me. You can also reach out and say hello.",
 };
 
 // Normalise whatever the editor sends into a valid About document
@@ -81,7 +70,7 @@ export function renderAbout(a: About) {
   const photo = a.photo ? coverUrl(a.photo, "card") : DEFAULT_PHOTO;
 
   const body = `<section class="intro">
-  <p class="overline"><span class="ch">CH 01</span>About</p>
+  <p class="overline"><span class="ch">CH 01</span></p>
   <h1>${esc(a.heading)}</h1>
   ${a.tagline ? `<p class="tagline">${esc(a.tagline)}</p>` : ""}
 </section>
@@ -115,9 +104,9 @@ ${a.log.length ? `<section class="section" aria-labelledby="log-h">
 </section>`;
 
   return page({
-    title: "About · taniacryptid",
+    title: "My story · taniacryptid",
     description: a.tagline || "About taniacryptid — community builder and shrimpkeeper.",
     body,
-    current: "/about",
+    current: "/my-story",
   });
 }

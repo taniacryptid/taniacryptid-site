@@ -3,7 +3,7 @@ import type { DeploySucceededEvent } from "@netlify/functions";
 // Every deploy starts with an empty CDN cache, so the first visitor to each page would
 // otherwise wait for a cold function. Once a deploy is live, request each server-rendered
 // page so the CDN already has a copy ready.
-const PAGES = ["/about", "/blog", "/community", "/work", "/api/posts?limit=4"];
+const PAGES = ["/my-story", "/projects", "/blog", "/takes", "/api/posts?limit=4"];
 
 export default {
   async deploySucceeded(event: DeploySucceededEvent) {
