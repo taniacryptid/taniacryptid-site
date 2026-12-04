@@ -10,7 +10,6 @@
 <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/pixelify-sans-v1TxGDR9Jn0Eiw.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="preload" href="/api/posts?limit=4" as="fetch" crossorigin>
 <script type="speculationrules">{"prerender":[{"urls":["/","/about","/blog","/community","/work","/contact"],"eagerness":"eager"},{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin","/admin.html","/login","/login.html","/api/*","/uploads/*"]}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/home.css">
 </head>
@@ -60,90 +59,24 @@
       <span class="sr-only" id="channel-announcement" role="status"></span>
     </section>
 
-    <section class="blog shell" id="latest-notes" aria-labelledby="blog-h">
-      <div class="section-head">
-        <h2 id="blog-h"><span class="eyebrow">posts and notes</span>From the blog</h2>
-        <a class="all" href="/blog">All posts <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="latest skel" id="latest" aria-busy="true" aria-label="Loading posts">
-        <article class="card feature"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i><i></i></div></article>
-        <ul class="side" aria-hidden="true"><li class="card"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i></div></li><li class="card"><span class="card-cover"></span><div class="card-body"><i class="s"></i><i class="t"></i><i></i></div></li></ul>
-      </div>
-      <div class="empty" id="no-posts" hidden>
-        <span class="test-bars" aria-hidden="true"></span>
-        <div>
-          <p class="osdline">CH 02 / signal pending</p>
-          <p>No posts yet. The first one airs soon.</p>
-        </div>
-      </div>
+    <!-- Homepage-only sections go here, below the hero. Copy this pattern:
+    <section class="home-section shell" aria-labelledby="sec-h">
+      <p class="eyebrow">a little label</p>
+      <h2 id="sec-h">Section title</h2>
+      <p>Anything that belongs only on the front page.</p>
     </section>
+    -->
   </main>
 
   <footer class="sign-off">
-    <div class="shell foot-row">
-      <p class="micro" aria-hidden="true"><span class="barcode"></span></p>
-      <p><a href="/contact">Say hi! ↗</a></p>
-    </div>
-    <p class="wordmark" aria-hidden="true">taniacryptid</p>
-    <div class="shell foot-row small"><span>© 2026 taniacryptid</span><a href="/login">Admin log in</a></div>
+    <div class="shell foot-row small"><span>© 2026 taniacryptid</span><span><a href="/contact">Say hi</a> · <a href="/login">Admin log in</a></span></div>
   </footer>
 <script>
   // invite and password-reset emails link to the homepage; hand those off to the login page
   if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/login' + location.hash);
 
-  // latest posts for the “From the blog” section. The last list seen is kept in localStorage and
-  // drawn straight away on return visits; the fresh list from the API then replaces it.
-  (() => {
-    const KEY = 'latest-posts';
-    const box = document.getElementById('latest');
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    const date = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    // quotes, brackets and spaces are escaped too, so the URL is safe inside CSS url('…')
-    const img = k => (k.includes('/') ? k : `/img/card/${encodeURIComponent(k)}`).replace(/['()\s"]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
-    const card = (p, tag, feature) => {
-      const href = `/posts/${encodeURIComponent(p.slug)}`;
-      return `<${tag} class="card${feature ? ' feature' : ''}">
-        ${p.coverImage ? `<span class="card-cover" style="--img: url('${esc(img(p.coverImage))}')"><img src="${esc(img(p.coverImage))}" alt="" ${feature ? 'fetchpriority="high"' : 'loading="lazy"'}></span>` : ''}
-        <div class="card-body">
-          <p class="meta"><span class="date">${date(p.publishedAt)}</span>${p.categories.length ? `<span class="cats">${p.categories.slice(0, 3).map(c => `<a class="cat" href="/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</span>` : ''}</p>
-          <h3><a href="${href}">${esc(p.title)}</a></h3>
-          ${p.excerpt ? `<p class="excerpt">${esc(p.excerpt)}</p>` : ''}
-          ${feature ? '<span class="more" aria-hidden="true">Read the post →</span>' : ''}
-        </div>
-      </${tag}>`;
-    };
-    const show = posts => {
-      const empty = !posts.length;
-      document.getElementById('no-posts').hidden = !empty;
-      box.hidden = empty;
-      if (empty) return;
-      const [first, ...rest] = posts;
-      box.className = 'latest' + (rest.length ? '' : ' solo');
-      box.removeAttribute('aria-busy'); box.removeAttribute('aria-label');
-      box.innerHTML = card(first, 'article', true) + (rest.length ? `<ul class="side">${rest.map(p => card(p, 'li')).join('')}</ul>` : '');
-    };
-    try { const saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved) && saved.length) show(saved); } catch {}
-    const load = (tries = 2) => fetch('/api/posts?limit=4')
-      .then(r => { if (!r.ok) throw r; return r.json(); })
-      .then(posts => {
-        show(posts);
-        try { localStorage.setItem(KEY, JSON.stringify(posts)); } catch {}
-      })
-      .catch(() => {
-        if (tries > 0) return setTimeout(() => load(tries - 1), 800);
-        // couldn’t reach the blog: keep cached posts if available
-        if (box.classList.contains('skel')) {
-          box.hidden = true;
-          const notice = document.getElementById('no-posts');
-          notice.querySelector('.osdline').textContent = 'CH 02 / signal interrupted';
-          notice.querySelector('.osdline + p').textContent = 'The latest posts couldn’t load. Try the blog archive.';
-          notice.hidden = false;
-        }
-      });
-    load();
-  })();
 </script>
-  <noscript><style>.skel, #next-channel { display: none; }</style></noscript>
+  <noscript><style>#next-channel { display: none; }</style></noscript>
 
 <script id="fs" type="x-shader/x-fragment">#version 300 es
 precision highp float;
@@ -529,8 +462,9 @@ vec3 sky(vec3 rd) {
   vec3 k = kaiju((vec2(a, y) - vec2(0.215, -0.012)) / 0.115, t);
   col = mix(col, vec3(0.012, 0.022, 0.03) + vec3(0.1, 0.12, 0.2) * flash, smoothstep(0.03, -0.01, k.x) * 0.72);
   float charge = uCalm > 0.5 ? 0.2 : smoothstep(0.7, 0.98, sin(t * 0.25));   // the plates charge up every so often
-  col += vec3(0.3, 0.75, 1.0) * smoothstep(0.02, -0.02, k.y) * (0.08 + 0.55 * charge);
-  col += vec3(1.0, 0.12, 0.05) * smoothstep(0.035, 0.0, k.z) * 0.9;            // one red eye in the dark
+  // the monster's glow is kept aside so it stays in color when the rest goes black and white
+  vec3 pop = vec3(0.3, 0.75, 1.0) * smoothstep(0.02, -0.02, k.y) * (0.08 + 0.55 * charge)
+           + vec3(1.0, 0.12, 0.05) * smoothstep(0.035, 0.0, k.z) * 0.9;           // one red eye in the dark
 
   // near skyline with a few windows still lit
   float nb = floor(a / 0.014), hb = h21(vec2(nb, 2.0));
@@ -550,7 +484,11 @@ vec3 sky(vec3 rd) {
     vec2 off = vec2(h21(id + 3.1) - 0.5, h21(id + 9.7) - 0.5) * 0.5;
     col += vec3(1.0, 0.55, 0.2) * 0.8 * smoothstep(0.12, 0.0, length(f - off)) * smoothstep(0.6, 0.0, y);
   }
-  return col;
+  pop *= 1.0 - max(bld, mast) * 0.85;                       // buildings in front still cover the glow
+  // a 1954 monster movie: the whole scene in silver black and white, lifted a little so it doesn't go muddy
+  float lum = dot(col, vec3(0.299, 0.587, 0.114));
+  col = vec3(pow(max(lum, 0.0), 0.85) * 1.35) * vec3(0.96, 0.98, 1.0);
+  return col + pop;
 }
 
 void main() {
@@ -628,6 +566,7 @@ void main() {
     col += emit;
 
     if (mat > 7.5) {
+      col = vec3(dot(col, vec3(0.299, 0.587, 0.114)));   // grey floor; only Buddy's channel light tints it
       // light from the tube, tinted by whatever channel is on
       vec3 Lw = turnInv(vec3(0.0, 0.1, 0.55));
       vec3 nW = normalize(turnInv(vec3(0.0, 0.0, 1.0)) - turnInv(vec3(0.0)));
