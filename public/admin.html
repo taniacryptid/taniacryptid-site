@@ -103,7 +103,7 @@
     <div class="panel about-card">
       <div>
         <h3>My story</h3>
-        <p class="meta" id="about-meta">Bio, fact sheet, directives and field log</p>
+        <p class="meta" id="about-meta">Chapter select, bio, fact sheet, directives and field log</p>
       </div>
       <div class="acts">
         <a class="btn" href="#about">Edit My story</a>
@@ -216,6 +216,13 @@
             <div id="a-preview" class="prose" hidden></div>
             <p class="hint">Your bio, in Markdown. Leave a blank line between paragraphs.</p>
           </div>
+        </div>
+
+        <div class="panel">
+          <h2>Chapter select</h2>
+          <p class="hint">The cartridge shelf at the top of the page. Each chapter is one cartridge, numbered in this order (up to 8). The text can use Markdown. Chapter 1 starts in the console when the page opens. While there are chapters, the photo, bio, fact sheet, directives and field log below aren’t shown on the page; remove every chapter to bring them back.</p>
+          <div class="rep" id="a-chaps"></div>
+          <button class="btn alt" type="button" id="a-add-chap">+ Add chapter</button>
         </div>
 
         <div class="panel">
@@ -734,7 +741,21 @@ function setPhoto(key) {
 }
 
 // Repeatable rows: each kind knows how to draw its inputs and read them back
+const CHAP_ICONS = ['star', 'heart', 'skull', 'cat', 'bolt', 'moon', 'ghost', 'q'];
+const CHAP_SHELLS = ['gray', 'black', 'purple', 'blue', 'green', 'orange'];
+const opts = (list, cur) => list.map(o => `<option value="${o}"${o === cur ? ' selected' : ''}>${o === 'q' ? '? (question mark)' : o}</option>`).join('');
 const kinds = {
+  chaps: { box: 'a-chaps', blank: { title: '', sub: '', text: '', icon: 'star', shell: 'gray' }, html: v => `<div class="stack2">
+      <div class="pair">
+        <input type="text" data-k="title" maxlength="60" aria-label="Chapter title" placeholder="Chapter title (shows on the TV)" value="${esc(v.title)}">
+        <input type="text" data-k="sub" maxlength="80" aria-label="Small line" placeholder="Small line, like years or a place" value="${esc(v.sub)}">
+      </div>
+      <textarea data-k="text" maxlength="4000" aria-label="Chapter text" placeholder="The chapter itself">${esc(v.text)}</textarea>
+      <div class="pair">
+        <select data-k="icon" aria-label="Cartridge label art">${opts(CHAP_ICONS, v.icon)}</select>
+        <select data-k="shell" aria-label="Cartridge color">${opts(CHAP_SHELLS, v.shell)}</select>
+      </div>
+    </div>` },
   specs: { box: 'a-specs', blank: { label: '', value: '' }, html: v => `<div class="pair">
       <input type="text" data-k="label" maxlength="80" aria-label="Label" placeholder="Label" value="${esc(v.label)}">
       <input type="text" data-k="value" maxlength="300" aria-label="Value" placeholder="Value" value="${esc(v.value)}">
@@ -823,6 +844,10 @@ Object.keys(kinds).forEach(kind => {
 document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
   addRow(b.dataset.add).querySelector('input, textarea').focus(); dirty = true;
 }));
+$('a-add-chap').addEventListener('click', () => {
+  if ($('a-chaps').children.length >= 8) { alert('The shelf holds 8 cartridges at most.'); return; }
+  addRow('chaps').querySelector('input').focus(); dirty = true;
+});
 $('a-add-spec').addEventListener('click', () => { addRow('specs').querySelector('input').focus(); dirty = true; });
 $('a-add-dir').addEventListener('click', () => { addRow('dirs').querySelector('input').focus(); dirty = true; });
 $('a-add-log').addEventListener('click', () => { addRow('log').querySelector('textarea').focus(); dirty = true; });
@@ -835,7 +860,8 @@ function fillAbout(a) {
   af.signoffTitle.value = a.signoffTitle ?? '';
   af.signoff.value = a.signoff ?? '';
   setPhoto(a.photo ?? null);
-  ['specs', 'dirs', 'log'].forEach(k => $(kinds[k].box).replaceChildren());
+  ['chaps', 'specs', 'dirs', 'log'].forEach(k => $(kinds[k].box).replaceChildren());
+  (a.chapters ?? []).forEach(v => addRow('chaps', v));
   (a.specs ?? []).forEach(v => addRow('specs', v));
   (a.directives ?? []).forEach(v => addRow('dirs', v));
   (a.log ?? []).forEach(v => addRow('log', v));
@@ -868,7 +894,7 @@ $('about-view').addEventListener('submit', async e => {
   const payload = {
     tagline: af.tagline.value, heading: af.heading.value, bio: af.bio.value,
     signoffTitle: af.signoffTitle.value, signoff: af.signoff.value, photo,
-    specs: readRows('specs'), directives: readRows('dirs'), log: readRows('log'),
+    specs: readRows('specs'), directives: readRows('dirs'), log: readRows('log'), chapters: readRows('chaps'),
   };
   $('a-save').disabled = true;
   show('');
