@@ -1,6 +1,10 @@
 [build]
   publish = "public"
 
+# Netlify's project screenshots, used as app thumbnails on the Projects page
+[images]
+  remote_images = ["https://d33wubrfki0l68\\.cloudfront\\.net/.*"]
+
 [functions]
   directory = "netlify/functions"
 

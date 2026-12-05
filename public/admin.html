@@ -399,7 +399,7 @@
 
         <div class="panel">
           <h2>Apps</h2>
-          <p class="hint">Each app shows as a card in the gallery with its name, a short description and a link. Use the arrows to reorder.</p>
+          <p class="hint">Each app shows as a card in the gallery with its name, a short description, a link and an optional screenshot (for a Netlify project, copy the image address of its thumbnail in the Netlify dashboard). Use the arrows to reorder.</p>
           <div class="rep" id="p-apps"></div>
           <button class="btn alt" type="button" data-add="apps">+ Add app</button>
         </div>
@@ -795,12 +795,13 @@ const kinds = {
       <input type="text" data-k="handle" maxlength="80" aria-label="Handle" placeholder="@handle" value="${esc(v.handle)}">
       <input type="url" data-k="url" maxlength="1000" aria-label="Link" placeholder="https://…" value="${esc(v.url)}">
     </div>` },
-  apps: { box: 'p-apps', blank: { name: '', url: '', description: '' }, html: v => `<div class="stack2">
+  apps: { box: 'p-apps', blank: { name: '', url: '', description: '', image: '' }, html: v => `<div class="stack2">
       <div class="pair">
         <input type="text" data-k="name" maxlength="120" aria-label="App name" placeholder="App name" value="${esc(v.name)}">
         <input type="url" data-k="url" maxlength="1000" aria-label="Link" placeholder="https://…" value="${esc(v.url)}">
       </div>
       <input type="text" data-k="description" maxlength="500" aria-label="Short description" placeholder="Short description (optional)" value="${esc(v.description)}">
+      <input type="url" data-k="image" maxlength="1000" aria-label="Screenshot URL" placeholder="Screenshot image URL (optional)" value="${esc(v.image)}">
     </div>` },
 };
 // datetime-local inputs work in the browser's time zone; the page stores UTC
