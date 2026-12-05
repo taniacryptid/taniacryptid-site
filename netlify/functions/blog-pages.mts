@@ -16,24 +16,37 @@ const html = (body: string, status = 200, cache = true) =>
     },
   });
 
+// Banner on the blog index: the shrimp's tank, a WebGPU pixel scene drawn by /js/shrimp-desk.js.
+// Purely decorative, so the posts never depend on it; a short note stands in without WebGPU.
+const shrimpDesk = `<section class="sd" aria-label="Blog banner">
+  <div id="sd-stage">
+    <canvas id="sd-canvas" tabindex="0" role="img" aria-label="A wide planted aquarium in a dark wood stand: an emerald green shrimp wearing clear glasses sits on a river rock writing BLOG in a small notepad, while little red fish swim past red lotus leaves and sword plants"></canvas>
+    <div id="sd-msg"></div>
+  </div>
+  <p class="hint">Click the shrimp to say hi.</p>
+</section>`;
+
 async function blogIndex(category?: string) {
   const list = await listPublished({ category });
   const all = category ? await listPublished() : list;
   const cats = [...new Set(all.flatMap((p) => p.categories))].sort((a, b) => a.localeCompare(b));
   const chips = cats.length
-    ? `<nav class="filters" aria-label="Filter by tag"><span class="label">Tags</span><a href="/blog"${category ? "" : ' aria-current="page"'}>All</a>${cats
+    ? `<nav class="filters blog-tags" aria-label="Filter by tag"><span class="label">Tags</span><a href="/blog"${category ? "" : ' aria-current="page"'}>All</a>${cats
         .map((c) => `<a href="/category/${encodeURIComponent(c)}"${c === category ? ' aria-current="page"' : ""}>${esc(c)}</a>`)
         .join("")}</nav>`
     : "";
   const body = `<section class="intro">
   <p class="overline"><span class="ch">CH 02</span>${category ? "Filed under" : ""}</p>
   <h1>${category ? esc(category) : "Blog"}</h1>
-  ${chips}
 </section>
+${category ? "" : shrimpDesk}
+${chips}
 ${list.length ? `<ol class="posts">${list.map(card).join("")}</ol>` : emptyState(category ? "Nothing filed here yet." : "No posts yet.")}`;
   return page({
     title: category ? `${category} · taniacryptid blog` : "Blog · taniacryptid",
     description: "Posts and notes from taniacryptid.",
+    head: category ? "" : `<link rel="stylesheet" href="/css/shrimp-desk.css">`,
+    foot: category ? "" : `<script type="module" src="/js/shrimp-desk.js"></script>`,
     body,
     current: "/blog",
   });

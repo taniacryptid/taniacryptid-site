@@ -96,6 +96,9 @@ h3 { margin: 0; font-family: var(--f-pixel); font-weight: 600; font-size: 20px; 
    Filters at the top of the blog are small outlined chips; the current one is filled with the
    channel color. Tags on each post are quieter pills in the same shape. */
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; font-family: var(--f-mono); font-size: 19px; line-height: 1; }
+/* On the blog the tags sit above the post list, under the shrimp banner */
+.filters.blog-tags { margin: 0 0 32px; }
+.sd:has(+ .blog-tags) { margin-bottom: 24px; }
 .filters .label { margin-right: 4px; font-size: 19px; }
 .filters a { padding: 5px 11px 4px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); text-decoration: none; text-transform: lowercase; transition: border-color 0.15s, color 0.15s; }
 .filters a:hover { color: var(--ink); border-color: var(--muted); }
