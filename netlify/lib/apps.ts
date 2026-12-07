@@ -15,7 +15,7 @@ export const defaultApps: Apps = {
   apps: [
     { name: "Cozy Canvas", url: "https://cozy-canvas.netlify.app/", description: "A cozy studio for drawing pixel art from your own reference photos, from 8×8 icons to 64×64 sprites, with frame-by-frame animation.", image: "https://d33wubrfki0l68.cloudfront.net/6b11b39637aeb44db442b5bf/screenshot_2026-12-03-18-23-37-0000_vczu9kxt1sjuuasf7ff3gdnsa.webp" },
     { name: "The Filter Feed", url: "https://thefilterfeed.netlify.app/", description: "A pixel-art community aquarium you can feed, plus field notes from a home fishkeeping log.", image: "https://d33wubrfki0l68.cloudfront.net/6ac03ac23d3ab20008b6c4ad/screenshot_2026-10-02-23-14-34-0000.webp" },
-    { name: "Template Studio", url: "https://live-template-generator.netlify.app/", description: "Make your own scene: action-poster graphics for livestreams, workshops and video.", image: "https://d33wubrfki0l68.cloudfront.net/6affa827e50b41180e098950/screenshot_2026-11-20-01-54-14-0000.webp" },
+    { name: "thumbgood", url: "https://thumbgood.netlify.app/", description: "Make on-brand graphics for livestreams, workshops, podcasts and videos. Set up your brand once, then make every size at once.", image: "/img/thumbgood.jpg" },
   ],
 };
 
