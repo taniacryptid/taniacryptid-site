@@ -101,3 +101,19 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Resume: unlisted page for job applications, kept out of search results
+[[headers]]
+  for = "/resume"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/resume.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/tania-chakraborty-resume.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
