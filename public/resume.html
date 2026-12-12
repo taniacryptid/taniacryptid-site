@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tania Chakraborty · Resume</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Resume of Tania Chakraborty: community programs, open source, events and video.">
+<meta name="theme-color" content="#04050b">
+<link rel="preload" href="/fonts/instrument-sans-oedPibnr0SZe1Q.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/pixelify-sans-v1TxGDR9Jn0Eiw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  /* The resume sits in a little text-editor window showing resume.md. Markdown markers
+     (#, ##, -, **) are drawn with CSS so the content stays real headings and lists. */
+  .wrap.resume-wrap { max-width: 880px; padding-top: 40px; }
+  .md-win {
+    border: 2px solid var(--outline); border-radius: 16px; overflow: hidden;
+    background: #0b0e1d;
+    box-shadow: 6px 6px 0 var(--outline), 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 48px color-mix(in srgb, var(--c) 18%, transparent);
+  }
+  .md-bar {
+    display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+    background: linear-gradient(180deg, #1a1f3a, #12162b); border-bottom: 2px solid var(--outline);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--outline); }
+  .dots i:nth-child(1) { background: var(--red); } .dots i:nth-child(2) { background: var(--mustard); } .dots i:nth-child(3) { background: var(--teal); }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 2px; border-radius: 8px 8px 0 0;
+    background: #0b0e1d; border: 1px solid var(--line); border-bottom: 0; margin-bottom: -11px; padding-bottom: 9px;
+    font-family: var(--f-mono); font-size: 19px; color: var(--ink);
+  }
+  .tab .heart { color: var(--pink); }
+  .md-bar .tools { margin-left: auto; display: flex; gap: 8px; }
+  .md-bar .tools a, .md-bar .tools button {
+    padding: 3px 10px 2px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted);
+    font-family: var(--f-mono); font-size: 18px; text-decoration: none; cursor: pointer;
+  }
+  .md-bar .tools a:hover, .md-bar .tools button:hover { color: var(--outline); background: var(--c); border-color: var(--c); }
+
+  .md-body { padding: 34px clamp(20px, 5vw, 48px) 40px; font-size: 16.5px; line-height: 1.6; }
+  .md-body h1, .md-body h2, .md-body h3 { text-shadow: none; }
+  .md-body h1 { margin: 0; font-size: clamp(34px, 6vw, 50px); letter-spacing: -0.02em; color: var(--c); text-shadow: 3px 3px 0 #000; }
+  .md-body h1::before { content: "# "; color: var(--muted); opacity: .55; font-family: var(--f-mono); font-weight: 400; }
+  .md-body .contact { margin: 6px 0 0; font-family: var(--f-mono); font-size: 20px; color: var(--muted); }
+  .md-body .contact a { color: var(--sky); }
+  .md-body h2 { margin: 40px 0 16px; font-size: 24px; color: var(--mustard); }
+  .md-body h2::before { content: "## "; color: var(--muted); opacity: .55; font-family: var(--f-mono); font-weight: 400; }
+  .md-body h2::after { content: ""; display: block; height: 2px; margin-top: 8px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+  .job { margin: 0 0 26px; }
+  .job-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+  .job h3 { font-size: 19px; color: var(--ink); }
+  .job h3::before { content: "### "; color: var(--muted); opacity: .55; font-family: var(--f-mono); font-weight: 400; font-size: 18px; }
+  .job h3 .at { color: var(--teal); font-weight: 500; }
+  .job .when { font-size: 19px; white-space: nowrap; }
+  .md-body ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .md-body li { position: relative; margin: 0 0 6px; padding-left: 22px; color: #dfe3f2; }
+  .md-body li::before { content: "-"; position: absolute; left: 4px; color: var(--pink); font-family: var(--f-mono); font-weight: 600; }
+  .md-body strong { color: var(--ink); }
+  .md-body strong::before, .md-body strong::after { content: "**"; color: var(--muted); opacity: .45; font-family: var(--f-mono); font-weight: 400; }
+  .md-body a { color: var(--sky); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .md-body .skills li { margin: 0; padding: 3px 10px 2px; border-radius: 999px; font-family: var(--f-mono); font-size: 18px;
+    background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); }
+  .md-body .skills li::before { content: none; }
+  .md-status {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 6px 14px;
+    background: var(--c); color: var(--outline); border-top: 2px solid var(--outline);
+    font-family: var(--f-mono); font-size: 18px;
+  }
+  .cursor { display: inline-block; width: .55em; height: 1em; margin-left: 4px; vertical-align: -2px; background: var(--c); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  @media (max-width: 560px) { .md-bar .tools a span { display: none; } .tab { font-size: 17px; } }
+
+  /* Printing gives a clean, ink-friendly page without the window chrome */
+  @media print {
+    body { background: #fff; color: #000; }
+    body::before, body::after, .bars-top, .masthead, .foot, .md-bar, .md-status, .cursor { display: none !important; }
+    .wrap.resume-wrap { padding: 0; max-width: none; }
+    .md-win { border: 0; box-shadow: none; background: none; }
+    .md-body { padding: 0; font-size: 11pt; }
+    .md-body h1, .md-body h2, .md-body h3, .md-body strong, .md-body li, .job h3 .at { color: #000 !important; text-shadow: none; }
+    .md-body h1::before, .md-body h2::before, .job h3::before, .md-body strong::before, .md-body strong::after { content: none; }
+    .md-body a, .md-body .contact, .job .when { color: #333 !important; }
+    .md-body li::before { color: #000; }
+    .md-body .skills li { background: none; color: #000; padding: 0; }
+    .md-body .skills li:not(:last-child)::after { content: ","; }
+    .job { break-inside: avoid; }
+  }
+</style>
+</head>
+<body style="--c: var(--pink)">
+<div class="bars-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="masthead">
+  <a class="brand" href="/">taniacryptid</a>
+  <nav aria-label="Main"><a href="/my-story">my story</a><a href="/blog">blog</a><a href="/projects">projects</a><a href="/takes">monster takes</a></nav>
+</header>
+<main class="wrap resume-wrap">
+  <article class="md-win" aria-label="Resume">
+    <div class="md-bar">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="tab"><span class="heart" aria-hidden="true">♥</span>resume.md</span>
+      <div class="tools">
+        <a href="/tania-chakraborty-resume.pdf" download="Tania Chakraborty Resume.pdf">↓<span> pdf</span></a>
+        <button type="button" onclick="window.print()">print</button>
+      </div>
+    </div>
+
+    <div class="md-body">
+      <h1>Tania Chakraborty</h1>
+      <p class="contact"><a href="https://taniacryptid.netlify.app/">taniacryptid.netlify.app</a> · <a href="mailto:chakrat45@gmail.com">chakrat45@gmail.com</a></p>
+
+      <h2>Work experience</h2>
+
+      <section class="job">
+        <div class="job-head"><h3>Sr. Community Manager of Programs <span class="at">@ Netlify</span></h3><span class="when">Apr 2026 – Dec 2026</span></div>
+        <ul>
+          <li>Built Netlify's community from the ground up through a major rebrand: new Discord, landing pages, incentive programs (Ambassadors, Hackathons, Early Access), and thought leadership (Community Newsletter, blog posts, workshops). The launched Discord grew to <strong>3K+ members in 3 months</strong>.</li>
+          <li>Built Netlify's events programming calendar with weekly and monthly programs: meetups (user-led and Netlify-owned), product release events, livestream series, and partnered activations (RenderATL, WeAreDevelopers, Claude workshops). The launched Luma calendar grew to <strong>1.6K subscribers in 4 months</strong>.</li>
+          <li>Owned Netlify's YouTube, growing the channel to <strong>15K subscribers</strong> with an average of 600+ views per video. Focused on weekly and monthly programming: livestreams, YouTube Shorts, launch videos, workshops, tutorials, and partnered events with OpenRouter, Cursor, OpenAI and more.</li>
+          <li>Owned support platforms outside community (Reddit and Discourse forums).</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Sr. Technical Community Manager, Open Source <span class="at">@ Block, Inc. (Square)</span></h3><span class="when">2024 – 2026</span></div>
+        <ul>
+          <li>Built and operationalized flagship programs from the ground up for goose and the Block Open Source Program Office, including launching Discord, ecosystem incentives (Ambassadors, contributor recognition, swag incentives, Hacktoberfest) and thought leadership (community <a href="https://www.linkedin.com/newsletters/goose-flight-log-7303062958648020993/" target="_blank" rel="noopener">newsletters</a>, <a href="https://goose-docs.ai/blog/2025/04/01/mcp-nondevs/" target="_blank" rel="noopener">blog posts</a>, workshops). Drove <strong>3,000%+ growth</strong> in community and contributions in 1 year.</li>
+          <li>Launched goose's YouTube from scratch to <strong>11K subscribers</strong> with an average of 2.5–5K views per video, including strategy for flagship series (workshops and tutorials), and <a href="https://www.youtube.com/@goose-oss/videos" target="_blank" rel="noopener">short videos</a> reaching 100K+ views.</li>
+          <li>Ran goose and Block Open Source's weekly and monthly events program: livestream series, conference activations (RenderATL, <a href="https://www.linkedin.com/posts/joinblock_wearedevelopers-opensource-ai-activity-7350856664524177408-X4vy/" target="_blank" rel="noopener">WeAreDevelopers</a>, React Miami, AI Engineer NY, etc.), and workshops.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Advisor, Community &amp; New Media <span class="at">@ Independent video games</span></h3><span class="when">2022 – 2024</span></div>
+        <ul>
+          <li>Led the content marketing strategy for several independent games on emerging social video platforms (TikTok, YouTube Shorts) to drive Steam wishlists. Games include Olliefrog Toad Skater, Among Us, an unreleased Tencent mobile game, and more.</li>
+          <li>Built partnerships with big-name companies, events, and influencers, focused on partnered content assets for go-to-market releases.</li>
+          <li>Developed corporate campaigns to generate funding with a focus on Kickstarter, Twitter, and LinkedIn, including ghostwriting for company pages and SVPs.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Community Lead <span class="at">@ Supersocial, Inc.</span></h3><span class="when">2023</span></div>
+        <ul>
+          <li>Built content strategy for brands looking to reach Gen Z on emerging gaming platforms, including Roblox and Steam.</li>
+          <li>Developed corporate messaging strategy and reporting for company podcasts, SVPs, and game company pages.</li>
+          <li>Built and managed live influencer campaigns for emerging IPs, including Crayola, e.l.f. Cosmetics, Toho, NYX Cosmetics, and more.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Community Manager <span class="at">@ ConversionXL</span></h3><span class="when">2022 – 2023</span></div>
+        <ul>
+          <li>Developed and executed content strategy, loyalty programs, and influencer partnerships to increase brand visibility.</li>
+          <li>Led conference and talent programming to connect domain experts, teachers, and resources to one another.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Community Manager <span class="at">@ Wombat Studio</span></h3><span class="when">2018 – 2022</span></div>
+        <ul>
+          <li>Drove <strong>$2M+ revenue</strong> through innovative product, influencer, community and content strategy.</li>
+          <li>Generated an engaged fanbase of <strong>90K+</strong> from the ground up across Discord, Instagram, Twitter, and YouTube.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Writer <span class="at">@ Geeks of Color</span></h3><span class="when">2018 – 2020</span></div>
+        <ul>
+          <li>Developed content strategy and writing around major film and gaming releases.</li>
+          <li>Led coverage in the indie gaming, tabletop, anime, and comics spaces.</li>
+        </ul>
+      </section>
+
+      <section class="job">
+        <div class="job-head"><h3>Social Media Editor <span class="at">@ Newsweek</span></h3><span class="when">2017 – 2018</span></div>
+        <ul>
+          <li>Hosted private mixers, built industry relationships, and attended industry events such as E3 for articles under the Newsweek gaming umbrella.</li>
+        </ul>
+      </section>
+
+      <h2>Education</h2>
+      <section class="job">
+        <div class="job-head"><h3>Queens College <span class="at">@ Queens, NY</span></h3></div>
+        <ul><li>Media &amp; Communications</li></ul>
+      </section>
+
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>Communications</li><li>Platform strategy</li><li>Agentic workflows</li><li>MCP</li><li>Thought leadership</li><li>Workshops</li><li>Writing (ghostwriting &amp; copywriting)</li><li>Video edits</li><li>HTML/CSS</li><li>React</li><li>Figma</li><li>Canva</li>
+      </ul>
+      <p class="contact" style="margin-top:28px" aria-hidden="true">~<span class="cursor"></span></p>
+    </div>
+
+    <div class="md-status" aria-hidden="true"><span>-- NORMAL --</span><span>markdown · utf-8 · ♥ thanks for reading</span></div>
+  </article>
+</main>
+<footer class="foot">© 2026 taniacryptid · <a href="/contact">contact</a></footer>
+</body>
+</html>
